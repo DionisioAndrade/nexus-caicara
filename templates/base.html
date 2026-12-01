@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_css %}{% endblock %}
   {# Animação de entrada dos cards; o visualizador da revista não usa. #}
   {% block animacao %}<script src="{% static 'js/animar.js' %}"></script>{% endblock %}
 </head>

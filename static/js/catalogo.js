@@ -12,6 +12,9 @@
   const btnProx = document.getElementById("proxima");
   const btnModo = document.getElementById("modo");
   const contador = document.getElementById("contador");
+  const btnTelaCheia = document.getElementById("tela-cheia");
+  const btnSairTelaCheia = document.getElementById("sair-tela-cheia");
+  const barras = document.querySelectorAll(".reader-bar");
 
   const cabeDupla = matchMedia("(min-width: 900px) and (min-aspect-ratio: 5/4)");
   const mobile = matchMedia("(max-width: 767px), (pointer: coarse)");
@@ -20,40 +23,94 @@
   let pagina = 0;        // índice (base 0) da página visível mais à esquerda
   let dupla = false;
   let animando = false;
+  let modoPendente = false;
 
   const passo = () => (dupla ? 2 : 1);
 
-  // Zoom por botões (PC). No celular o zoom é o gesto de pinça.
+  // Os botões avançam em níveis fixos. O gesto de pinça usa uma escala contínua.
   const leitor = document.querySelector(".reader");
   const btnMenos = document.getElementById("zoom-menos");
   const btnMais = document.getElementById("zoom-mais");
   const zoomValor = document.getElementById("zoom-valor");
   const NIVEIS = [1, 1.5, 2, 3];
-  let nivel = 0;
+  const ZOOM_MAXIMO = NIVEIS.at(-1);
+  let zoom = 1;
   let arrastou = false;
 
-  function aplicarZoom(novo) {
-    nivel = Math.max(0, Math.min(NIVEIS.length - 1, novo));
-    // mantém o mesmo ponto no centro da tela ao trocar de nível
-    const cx = (leitor.scrollLeft + leitor.clientWidth / 2) / leitor.scrollWidth;
-    const cy = (leitor.scrollTop + leitor.clientHeight / 2) / leitor.scrollHeight;
-    livro.style.setProperty("--zoom", NIVEIS[nivel]);
-    leitor.classList.toggle("reader--zoom", nivel > 0);
-    leitor.scrollLeft = cx * leitor.scrollWidth - leitor.clientWidth / 2;
-    leitor.scrollTop = cy * leitor.scrollHeight - leitor.clientHeight / 2;
-    zoomValor.textContent = `${Math.round(NIVEIS[nivel] * 100)}%`;
-    btnMenos.disabled = nivel === 0;
-    btnMais.disabled = nivel === NIVEIS.length - 1;
+  function centroDoLeitor() {
+    const { left, top, width, height } = leitor.getBoundingClientRect();
+    return { x: left + width / 2, y: top + height / 2 };
+  }
+
+  function aplicarZoom(escala, origem = centroDoLeitor(), destino = origem) {
+    // Mantém o ponto da revista sob os dedos ou no centro do leitor.
+    const antes = livro.getBoundingClientRect();
+    const x = (origem.x - antes.left) / antes.width;
+    const y = (origem.y - antes.top) / antes.height;
+
+    zoom = escala < 1.01 ? 1 : Math.min(escala, ZOOM_MAXIMO);
+    livro.style.setProperty("--zoom", zoom);
+    leitor.classList.toggle("reader--zoom", zoom > 1);
+    const depois = livro.getBoundingClientRect();
+    leitor.scrollLeft += depois.left + x * depois.width - destino.x;
+    leitor.scrollTop += depois.top + y * depois.height - destino.y;
+
+    const valor = `${Math.round(zoom * 100)}%`;
+    if (zoomValor.textContent !== valor) zoomValor.textContent = valor;
+    btnMenos.disabled = zoom === 1;
+    btnMais.disabled = zoom === ZOOM_MAXIMO;
+  }
+
+  function alternarNivelZoom(sentido) {
+    const proximo = sentido > 0 ? NIVEIS.find((n) => n > zoom) : NIVEIS.findLast((n) => n < zoom);
+    if (proximo !== undefined) aplicarZoom(proximo);
   }
 
   // Som de papel virando: quatro gravações de virada, sorteadas a cada página.
   const ARQUIVOS_SOM = [1, 2, 3, 4].map((n) => `${livro.dataset.sons}virar-pagina-${n}.mp3`);
-  const baixados = ARQUIVOS_SOM.map((url) =>
-    fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+  const VOLUME_SOM = 0.35;
+  const CHAVE_SOM = "catalogo.somSilenciado";
+  const btnSom = document.getElementById("alternar-som");
+  const btnAtivarSom = document.getElementById("ativar-som");
+  let semSom = false;
+  try { semSom = localStorage.getItem(CHAVE_SOM) === "1"; } catch { /* armazenamento indisponível */ }
+
+  function baixarSons() {
+    return ARQUIVOS_SOM.map((url) =>
+      fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+  }
+
+  let baixados = semSom ? null : baixarSons();
   const sons = [];
   let ultimoSom = -1;
   let decodificando = null;
   let semChaveSilenciosa = false;
+  let audio = null;
+  let ganhoSom = null;
+
+  function atualizarControleSom() {
+    btnSom.setAttribute("aria-pressed", String(semSom));
+    btnSom.title = semSom ? "Reativar som" : "Silenciar som";
+    if (semSom) btnAtivarSom.hidden = true;
+    if (ganhoSom) ganhoSom.gain.value = semSom ? 0 : VOLUME_SOM;
+  }
+
+  function alternarSom() {
+    semSom = !semSom;
+    atualizarControleSom();
+    try { localStorage.setItem(CHAVE_SOM, semSom ? "1" : "0"); } catch { /* vale nesta visita */ }
+    if (!semSom) destravarAudio();
+  }
+
+  atualizarControleSom();
+  btnSom.addEventListener("click", alternarSom);
+  btnSom.addEventListener("touchend", (evento) => {
+    const { clientX, clientY } = evento.changedTouches[0];
+    if (!btnSom.contains(document.elementFromPoint(clientX, clientY))) return;
+    // O navegador pode descartar o clique sintético logo após um arrasto.
+    evento.preventDefault();
+    alternarSom();
+  }, { passive: false });
 
   // iPhone/iPad antigos (sem audioSession): o som da página fica mudo com a chave lateral
   // no silencioso. Um <audio> mudo tocando em laço faz o sistema tratar tudo como mídia.
@@ -80,23 +137,26 @@
       mudo.play().catch(() => { semChaveSilenciosa = false; }); // tenta de novo no próximo gesto
     } catch { /* segue sem o truque */ }
   }
-  let audio = null;
-
   function decodificar(ctx, dados) {
     // forma com callbacks: funciona também em Safari antigo
     return new Promise((ok, erro) => ctx.decodeAudioData(dados, ok, erro));
   }
 
   function obterAudio() {
+    if (semSom) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!audio) {
       audio = new AC();
+      ganhoSom = audio.createGain();
+      ganhoSom.gain.value = VOLUME_SOM;
+      ganhoSom.connect(audio.destination);
       audio.addEventListener("statechange", () => {
         if (audio.state === "running") btnAtivarSom.hidden = true;
       });
       // iPhone: sem isto o som fica mudo quando a chave lateral está no silencioso
       try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* ignora */ }
+      baixados ??= baixarSons();
       decodificando = Promise.all(baixados.map((pedido) => pedido
         .then((dados) => (dados ? decodificar(audio, dados) : null))
         .then((buffer) => { if (buffer) sons.push(buffer); })
@@ -107,7 +167,8 @@
 
   // Celulares só liberam áudio depois de um gesto. Destrava no primeiro toque/tecla
   // que o navegador aceitar, para o som já estar pronto quando a página virar.
-  function destravarAudio() {
+  function destravarAudio(evento) {
+    if (evento && btnSom.contains(evento.target)) return;
     try {
       const ctx = obterAudio();
       if (!ctx) return;
@@ -134,12 +195,13 @@
         if (performance.now() - pedido < 350) tocarPapel();
       }).catch(() => {});
       // o navegador não aceitou o gesto: oferece um toque para ativar
-      setTimeout(() => { if (ctx.state !== "running") btnAtivarSom.hidden = false; }, 450);
+      setTimeout(() => {
+        if (!semSom && ctx.state !== "running") btnAtivarSom.hidden = false;
+      }, 450);
     } catch { /* áudio indisponível */ }
   }
 
   // Aviso que só aparece quando o navegador bloqueou o som (some assim que liberar).
-  const btnAtivarSom = document.getElementById("ativar-som");
   btnAtivarSom.addEventListener("click", () => {
     const ctx = obterAudio();
     if (!ctx) { btnAtivarSom.hidden = true; return; }
@@ -150,6 +212,7 @@
   });
 
   function tocarPapel() {
+    if (semSom) return;
     try {
       if (!sons.length) {
         // arquivos ainda decodificando: toca assim que ficarem prontos, se ainda fizer sentido
@@ -164,9 +227,7 @@
       ultimoSom = i;
       const fonte = audio.createBufferSource();
       fonte.buffer = sons[i];
-      const ganho = audio.createGain();
-      ganho.gain.value = 0.8;
-      fonte.connect(ganho).connect(audio.destination);
+      fonte.connect(ganhoSom);
       fonte.start();
     } catch { /* áudio indisponível: segue sem som */ }
   }
@@ -269,6 +330,7 @@
     await Promise.all([esq, dir].map((img) => (img.src ? img.decode().catch(() => {}) : null)));
     folha.remove();
     animando = false;
+    if (modoPendente) ajustarModo();
   }
 
   function irPara(i) {
@@ -278,9 +340,14 @@
   }
 
   function ajustarModo() {
-    btnModo.hidden = !cabeDupla.matches;
+    if (animando) {
+      modoPendente = true;
+      return;
+    }
+    modoPendente = false;
     // padrão: página dupla no PC, página simples no celular
-    dupla = cabeDupla.matches;
+    dupla = cabeDupla.matches && !mobile.matches;
+    btnModo.hidden = !dupla;
     irPara(pagina);
   }
 
@@ -294,14 +361,48 @@
   });
   cabeDupla.addEventListener("change", ajustarModo);
 
-  btnMenos.addEventListener("click", () => aplicarZoom(nivel - 1));
-  btnMais.addEventListener("click", () => aplicarZoom(nivel + 1));
-  mobile.addEventListener("change", () => { if (mobile.matches) aplicarZoom(0); });
+  btnMenos.addEventListener("click", () => alternarNivelZoom(-1));
+  btnMais.addEventListener("click", () => alternarNivelZoom(1));
+  mobile.addEventListener("change", ajustarModo);
+
+  function definirTelaCheia(ativa) {
+    document.body.classList.toggle("catalog--fullscreen", ativa);
+    for (const barra of barras) barra.inert = ativa;
+    btnSairTelaCheia.hidden = !ativa;
+    (ativa ? btnSairTelaCheia : btnTelaCheia).focus({ preventScroll: true });
+  }
+
+  btnTelaCheia.addEventListener("click", async () => {
+    if (document.fullscreenEnabled) {
+      btnTelaCheia.disabled = true;
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch {
+        // O modo do leitor também funciona quando o navegador recusa tela cheia.
+      } finally {
+        btnTelaCheia.disabled = false;
+      }
+    }
+    definirTelaCheia(true);
+  });
+
+  function sairDaTelaCheia() {
+    if (document.fullscreenElement === document.documentElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      definirTelaCheia(false);
+    }
+  }
+
+  btnSairTelaCheia.addEventListener("click", sairDaTelaCheia);
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && !btnSairTelaCheia.hidden) definirTelaCheia(false);
+  });
 
   // com zoom, arrastar com o mouse move a página
   let pega = null;
   leitor.addEventListener("pointerdown", (e) => {
-    if (nivel === 0 || e.pointerType !== "mouse" || e.button !== 0) return;
+    if (zoom === 1 || e.pointerType !== "mouse" || e.button !== 0) return;
     pega = { x: e.clientX, y: e.clientY, sl: leitor.scrollLeft, st: leitor.scrollTop };
     arrastou = false;
   });
@@ -321,7 +422,7 @@
   });
 
   livro.addEventListener("click", (e) => {
-    if (mobile.matches) return; // no celular, só o arrastar vira a página
+    if (mobile.matches || e.pointerType === "touch") return;
     if (arrastou) { arrastou = false; return; } // foi um arrasto de zoom, não um clique
     const r = livro.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
@@ -332,37 +433,71 @@
     switch (e.key) {
       case "ArrowRight": case "PageDown": virar(1); break;
       case "ArrowLeft": case "PageUp": virar(-1); break;
-      case "+": case "=": aplicarZoom(nivel + 1); break;
-      case "-": aplicarZoom(nivel - 1); break;
-      case "0": aplicarZoom(0); break;
+      case "+": case "=": alternarNivelZoom(1); break;
+      case "-": alternarNivelZoom(-1); break;
+      case "0": aplicarZoom(1); break;
       case "Home": irPara(0); break;
       case "End": irPara(TOTAL - 1); break;
+      case "Escape":
+        if (btnSairTelaCheia.hidden) return;
+        sairDaTelaCheia();
+        break;
       default: return;
     }
     e.preventDefault();
   });
 
-  // Deslizar no celular (ignora quando a pessoa está com zoom de pinça)
+  // Um dedo folheia a revista a 100% e move a página quando ampliada.
   let toque = null;
-  const area = document.querySelector(".reader");
-  area.addEventListener("touchstart", (e) => {
-    toque = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  const ponto = (dedo) => ({ x: dedo.clientX, y: dedo.clientY });
+
+  function medirPinca(dedos) {
+    const a = ponto(dedos[0]);
+    const b = ponto(dedos[1]);
+    return {
+      centro: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      distancia: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+    };
+  }
+
+  leitor.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      toque = { tipo: "pinca", escala: zoom, ...medirPinca(e.touches) };
+    } else if (e.touches.length === 1) {
+      toque = { tipo: zoom > 1 ? "arrasto" : "virada", ...ponto(e.touches[0]) };
+    } else {
+      toque = null;
+    }
   }, { passive: true });
-  area.addEventListener("touchend", (e) => {
-    if (!toque || (window.visualViewport && visualViewport.scale > 1.01)) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - toque.x;
-    const dy = t.clientY - toque.y;
+
+  leitor.addEventListener("touchmove", (e) => {
+    if (toque?.tipo === "pinca" && e.touches.length === 2) {
+      const { centro, distancia } = medirPinca(e.touches);
+      aplicarZoom(toque.escala * distancia / toque.distancia, toque.centro, centro);
+      toque.centro = centro;
+    } else if (toque?.tipo === "arrasto" && e.touches.length === 1) {
+      const atual = ponto(e.touches[0]);
+      leitor.scrollLeft += toque.x - atual.x;
+      leitor.scrollTop += toque.y - atual.y;
+      toque = { tipo: "arrasto", ...atual };
+    }
+  }, { passive: true });
+
+  leitor.addEventListener("touchend", (e) => {
+    const inicio = toque;
     toque = null;
+    if (e.touches.length === 1 && zoom > 1) {
+      toque = { tipo: "arrasto", ...ponto(e.touches[0]) };
+      return;
+    }
+    if (inicio?.tipo !== "virada" || e.touches.length) return;
+    const fim = ponto(e.changedTouches[0]);
+    const dx = fim.x - inicio.x;
+    const dy = fim.y - inicio.y;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) virar(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  // Com zoom de pinça ativo, devolve ao navegador o arrasto (para mover a página ampliada).
-  if (window.visualViewport) {
-    visualViewport.addEventListener("resize", () => {
-      document.body.classList.toggle("com-pinca", visualViewport.scale > 1.01);
-    });
-  }
+  leitor.addEventListener("touchcancel", () => { toque = null; }, { passive: true });
 
   // catalogo.html#p=13 abre direto na página 13
   const pedida = /p=(\d+)/.exec(location.hash);
@@ -370,5 +505,5 @@
 
   ajustarModo();
   desenhar();
-  aplicarZoom(0);
+  aplicarZoom(1);
 })();

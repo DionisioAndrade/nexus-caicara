@@ -1,7 +1,7 @@
-// Animação de entrada dos cards: cada um surge (sobe e aparece) quando entra na tela.
-// Carregado no <head> para esconder os cards antes da primeira pintura, sem piscar.
+// Títulos e cartões surgem uma vez, ao entrar na área visível.
+// Carregado no <head> para preparar a animação antes da primeira pintura.
 (() => {
-  const SELETOR = ".card, .tile, .row, .item";
+  const SELETOR = ".item, .inicio :is(.section__title, .tile, .row)";
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (semMovimento || !("IntersectionObserver" in window)) return; // sem animação: tudo visível
 
