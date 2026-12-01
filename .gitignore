@@ -14,8 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# lib/ e lib64/ saíram daqui: em projetos JS/Electron, lib/ costuma ser código-fonte
 parts/
 sdist/
 var/
@@ -222,5 +221,171 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.claude
+# =====================================================================
+# Node / Electron
+# =====================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnp.*
+.pnpm-store/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.vite/
+.turbo/
+.next/
+.nuxt/
+
+# Saídas de build do Electron (electron-builder, electron-forge, electron-vite)
+out/
+release/
+dist-electron/
+dist_electron/
+.webpack/
+*.asar
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml
+
+# Instaladores e pacotes gerados
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+*.snap
+*.nupkg
+
+# =====================================================================
+# Android (Gradle / Android Studio)
+# =====================================================================
+.gradle/
+**/build/
+!**/src/**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+output.json
+output-metadata.json
+.navigation/
+.kotlin/
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+# Mantém o wrapper do Gradle, que deve ser versionado
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Arquivos do Google Play / Firebase com chaves de API (descomente se não quiser versionar)
+# google-services.json
+
+# =====================================================================
+# Swift / Xcode (iOS, macOS)
+# =====================================================================
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.pins
+# Package.resolved  (versione em apps; ignore apenas em bibliotecas)
+
+# CocoaPods / Carthage
+Pods/
+Carthage/Build/
+Carthage/Checkouts/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+fastlane/README.md
+
+# Arquivos do Firebase/Google para iOS (descomente se não quiser versionar)
+# GoogleService-Info.plist
+
+# =====================================================================
+# Segredos: assinatura de apps, certificados e variáveis de ambiente
+# =====================================================================
+.env.*
+!.env.example
+!.env.sample
+*.jks
+*.keystore
+keystore.properties
+key.properties
+signing.properties
+*.p12
+*.pfx
+*.p8
+*.pem
+*.cer
+*.mobileprovision
+*.provisionprofile
+AuthKey_*.p8
+service-account*.json
+
+# =====================================================================
+# Sistema operacional e editores
+# =====================================================================
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =====================================================================
+# Claude Code (pasta inteira ignorada, como já estava no main)
+# =====================================================================
 .claude/
