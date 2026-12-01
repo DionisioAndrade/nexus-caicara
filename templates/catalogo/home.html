@@ -1,27 +1,18 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rede Caiçara — Catálogo Digital</title>
-  <meta name="description" content="Catálogo digital da Rede Caiçara: informações, produtos e serviços.">
-  <meta name="theme-color" content="#004bda">
-  <link rel="icon" href="assets/logo-caicara.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/animar.js"></script>
-</head>
-<body>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Rede Caiçara — Catálogo Digital{% endblock %}
+{% block description %}Catálogo digital da Rede Caiçara: informações, produtos e serviços.{% endblock %}
+
+{% block content %}
   <main class="home">
     <header class="brand">
-      <img class="brand__logo" src="assets/logo-caicara-branco.png" width="303" height="497" alt="Rede Caiçara">
+      <img class="brand__logo" src="{% static 'imgs/logo-caicara-branco.png' %}" width="303" height="497" alt="Rede Caiçara">
       <p class="brand__tagline">Informações, produtos e serviços da rede em um só lugar.</p>
     </header>
 
     <nav class="cards" aria-label="Acessos">
-      <a class="card" href="catalogo.html">
+      <a class="card" href="{% url 'catalogo:catalogo' %}">
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
@@ -44,32 +35,32 @@
     <section class="section" aria-labelledby="sistemas-titulo">
       <h2 class="section__title" id="sistemas-titulo">Sistemas</h2>
       <div class="tiles">
-        <a class="tile" href="catalogo.html#p=1" data-subdominio="paineleletronico">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=1" data-subdominio="paineleletronico">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12V9M12 12V7M17 12v-2"/></svg></span>
           <span class="tile__title">Painel Eletrônico</span>
           <span class="tile__desc">Pauta, presença, votação e tempo de fala das sessões.</span>
         </a>
-        <a class="tile" href="catalogo.html#p=13" data-subdominio="nexusged">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=13" data-subdominio="nexusged">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <span class="tile__title">Nexus GED</span>
           <span class="tile__desc">Gestão e digitalização de documentos.</span>
         </a>
-        <a class="tile" href="catalogo.html#p=13" data-subdominio="memorial">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=13" data-subdominio="memorial">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="15" rx="2"/><circle cx="12" cy="8" r="2"/><path d="M9 13.5a3 3 0 0 1 6 0M12 17.5v4M8.5 21.5h7"/></svg></span>
           <span class="tile__title">Memorial</span>
           <span class="tile__desc">Memórias, biografias e homenagens em tela.</span>
         </a>
-        <a class="tile" href="catalogo.html#p=14" data-subdominio="ouvidoria">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=14" data-subdominio="ouvidoria">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span>
           <span class="tile__title">Ouvidoria</span>
           <span class="tile__desc">Atendimento ao cidadão por web, e-mail, telefone e WhatsApp.</span>
         </a>
-        <a class="tile" href="catalogo.html#p=14" data-subdominio="portaltransparencia">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=14" data-subdominio="portaltransparencia">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
           <span class="tile__title">Portal da Transparência</span>
           <span class="tile__desc">Modernização de portais públicos.</span>
         </a>
-        <a class="tile" href="catalogo.html#p=14" data-subdominio="sitesinstitucionais">
+        <a class="tile" href="{% url 'catalogo:catalogo' %}#p=14" data-subdominio="sitesinstitucionais">
           <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <span class="tile__title">Sites Institucionais</span>
           <span class="tile__desc">Sites institucionais e comerciais.</span>
@@ -95,133 +86,133 @@
     <section class="section" aria-labelledby="servicos-titulo">
       <h2 class="section__title" id="servicos-titulo">Serviços</h2>
       <div class="rows">
-        <a class="row" href="catalogo.html#p=2">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=2">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Segurança e Monitoramento</span>
             <span class="row__desc">Monitoramento 24h, câmeras, alarmes, controle de acesso e equipe de segurança.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=6">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=6">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Controle de Pragas e Água</span>
             <span class="row__desc">Dedetização, desratização, manejo de pombos, limpeza de caixa d'água e análise da água.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=7">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=7">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Cursos Profissionalizantes</span>
             <span class="row__desc">Formação prática com professores qualificados.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=7">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=7">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 6V3.5M2.5 14h19M9 6.5l1 3.5M15 6.5l-1 3.5"/><path d="M4 14v2.5h16V14"/></svg></span>
           <span class="row__text">
             <span class="row__title">Saúde e Segurança do Trabalho</span>
             <span class="row__desc">eSocial, PCMSO, SST e PGR.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=7">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=7">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5V12l2-5h13l2 5v3.5z"/><path d="M3.5 12h17"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></span>
           <span class="row__text">
             <span class="row__title">Locação de Veículos</span>
             <span class="row__desc">Frota renovada, com retirada e devolução flexíveis.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=8">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=8">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h13v15H6a2 2 0 0 1-2-2z"/><path d="M17 8.5h3v9a2 2 0 0 1-2 2h-1M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></svg></span>
           <span class="row__text">
             <span class="row__title">Jornal Soberano</span>
             <span class="row__desc">Notícias do Brasil e do mundo, no jornal físico e digital.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=8">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=8">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M5 6.5h14"/><path d="M5 6.5l-2.5 6a2.5 2.5 0 0 0 5 0zM19 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg></span>
           <span class="row__text">
             <span class="row__title">Consultoria Jurídica</span>
             <span class="row__desc">Orientação jurídica para os setores público e privado.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=8">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=8">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7v3h-7zM8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></span>
           <span class="row__text">
             <span class="row__title">Consultoria Contábil</span>
             <span class="row__desc">Planejamento tributário, diagnóstico financeiro e suporte a MEIs e EPPs.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=9">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=9">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg></span>
           <span class="row__text">
             <span class="row__title">Provedor de Internet</span>
             <span class="row__desc">Planos residenciais e comerciais, com suporte 24 horas.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=9">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=9">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.5 1.5 0 0 1 1.4-2H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span>
           <span class="row__text">
             <span class="row__title">Comunicação e Identidade Visual</span>
             <span class="row__desc">Fotografia, design gráfico, redes sociais e materiais gráficos.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=10">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=10">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Estúdio Audiovisual</span>
             <span class="row__desc">Transmissões ao vivo, podcasts, produção de vídeos e gravação de cursos.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=11">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=11">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Eventos</span>
             <span class="row__desc">Apresentações artísticas, ornamentação, buffet, palcos e músicos.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=12">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=12">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="14" rx="1.5"/><path d="M12 4v14M3.5 11h17M5.5 18v2.5M18.5 18v2.5M9.5 7.5v1M14.5 7.5v1"/></svg></span>
           <span class="row__text">
             <span class="row__title">Móveis Planejados</span>
             <span class="row__desc">Painéis, mesas e estantes em MDF sob medida.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=12">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=12">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-2.5z"/></svg></span>
           <span class="row__text">
             <span class="row__title">Instalação e Manutenção</span>
             <span class="row__desc">Elétrica, computadores e equipamentos de som.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=15">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=15">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17M5 20.5V10l7-5.5 7 5.5v10.5"/><path d="M10 20.5v-6h4v6"/></svg></span>
           <span class="row__text">
             <span class="row__title">Engenharia e Arquitetura</span>
             <span class="row__desc">Projetos de engenharia, design de interiores, elétrico e hidráulico.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=15">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=15">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span>
           <span class="row__text">
             <span class="row__title">Iluminação e Energia Solar</span>
             <span class="row__desc">Projeto, instalação e manutenção de energia solar.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=15">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=15">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M7 8.5l10-5"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 12.5h3M6.5 16h3"/></svg></span>
           <span class="row__text">
             <span class="row__title">Rádio Web e Carro de Som</span>
             <span class="row__desc">Roteiro, programa, informativo e spot.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=15">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=15">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.8"/><path d="M6 8.5l6 1 6-1M12 9.5v4.5l-3.5 7M12 14l3.5 7"/></svg></span>
           <span class="row__text">
             <span class="row__title">Acessibilidade e Segurança</span>
             <span class="row__desc">Alarmes, sinalização de emergência, corrimão, braille e rampas.</span>
           </span>
         </a>
-        <a class="row" href="catalogo.html#p=15">
+        <a class="row" href="{% url 'catalogo:catalogo' %}#p=15">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V10M10 20.5V4M16 20.5v-7M21 20.5H2.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Pesquisa e Estatística</span>
@@ -234,84 +225,84 @@
     <section class="section" aria-labelledby="produtos-titulo">
       <h2 class="section__title" id="produtos-titulo">Produtos</h2>
       <div class="rows">
-        <a class="row" href="produtos/kits-vereador.html">
+        <a class="row" href="{% url 'catalogo:produto' 'kits-vereador' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Kits Vereador</span>
             <span class="row__desc">Carteira funcional, carteira de couro, quadro, chaveiro, agenda, mochila e outros personalizados.</span>
           </span>
         </a>
-        <a class="row" href="produtos/kits-camara.html">
+        <a class="row" href="{% url 'catalogo:produto' 'kits-camara' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M4 9.5h16M12 3.5l8 6H4z"/><path d="M6.5 9.5v8M10 9.5v8M14 9.5v8M17.5 9.5v8M4.5 17.5h15"/></svg></span>
           <span class="row__text">
             <span class="row__title">Kits Câmara</span>
             <span class="row__desc">Fardamento, galeria parlamentar, prisma de mesa, placas de sinalização e tapete capacho.</span>
           </span>
         </a>
-        <a class="row" href="produtos/letreiros-e-brasoes-em-inox.html">
+        <a class="row" href="{% url 'catalogo:produto' 'letreiros-e-brasoes-em-inox' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.5-3 8-7.5 10-4.5-2-7.5-5.5-7.5-10v-6z"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/></svg></span>
           <span class="row__text">
             <span class="row__title">Letreiros e Brasões em Inox</span>
             <span class="row__desc">Letreiros, brasões, quadros espelhados e corrimão em inox.</span>
           </span>
         </a>
-        <a class="row" href="produtos/honrarias-e-placas.html">
+        <a class="row" href="{% url 'catalogo:produto' 'honrarias-e-placas' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21.5l5-2.5 5 2.5-1.5-8"/></svg></span>
           <span class="row__text">
             <span class="row__title">Honrarias e Placas</span>
             <span class="row__desc">Títulos de cidadão, moções, medalhas, comendas e placas de inauguração.</span>
           </span>
         </a>
-        <a class="row" href="produtos/bandeiras-e-itens-de-mesa.html">
+        <a class="row" href="{% url 'catalogo:produto' 'bandeiras-e-itens-de-mesa' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21.5V3.5"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Bandeiras e Itens de Mesa</span>
             <span class="row__desc">Bandeiras do município, do estado e do Brasil; xícaras, jarras e copos personalizados.</span>
           </span>
         </a>
-        <a class="row" href="produtos/microfones-e-som.html">
+        <a class="row" href="{% url 'catalogo:produto' 'microfones-e-som' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></svg></span>
           <span class="row__text">
             <span class="row__title">Microfones e Som</span>
             <span class="row__desc">Microfone parlamentar, caixas de som, mesas e microfones.</span>
           </span>
         </a>
-        <a class="row" href="produtos/cadeiras-executivas.html">
+        <a class="row" href="{% url 'catalogo:produto' 'cadeiras-executivas' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10v8H7z"/><path d="M5 11.5h14v3H5zM12 14.5v4M7.5 21.5l4.5-3 4.5 3"/></svg></span>
           <span class="row__text">
             <span class="row__title">Cadeiras Executivas</span>
             <span class="row__desc">Cadeiras ergonômicas, presidente e outras.</span>
           </span>
         </a>
-        <a class="row" href="produtos/cozinha-e-climatizacao.html">
+        <a class="row" href="{% url 'catalogo:produto' 'cozinha-e-climatizacao' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="9" rx="2"/><path d="M6 10.5h12M8 17.5c0 1.5-1 2-1 3M12 17.5c0 1.5-1 2-1 3M16 17.5c0 1.5-1 2-1 3"/></svg></span>
           <span class="row__text">
             <span class="row__title">Cozinha e Climatização</span>
             <span class="row__desc">Kit completo para cozinha, ar-condicionado e climatizadores.</span>
           </span>
         </a>
-        <a class="row" href="produtos/informatica-e-escritorio.html">
+        <a class="row" href="{% url 'catalogo:produto' 'informatica-e-escritorio' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg></span>
           <span class="row__text">
             <span class="row__title">Informática e Escritório</span>
             <span class="row__desc">Notebooks, periféricos, impressoras, papel, pranchetas e agendas.</span>
           </span>
         </a>
-        <a class="row" href="produtos/cameras-e-controle-de-acesso.html">
+        <a class="row" href="{% url 'catalogo:produto' 'cameras-e-controle-de-acesso' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l13-3 1.5 6-13 3z"/><path d="M17 9l4.5-1v6l-4-1M8 13l1 4.5H4.5"/></svg></span>
           <span class="row__text">
             <span class="row__title">Câmeras e Controle de Acesso</span>
             <span class="row__desc">Câmeras, alarmes, ponto eletrônico, catracas faciais, fechaduras e drones.</span>
           </span>
         </a>
-        <a class="row" href="produtos/calendarios-e-brindes.html">
+        <a class="row" href="{% url 'catalogo:produto' 'calendarios-e-brindes' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span>
           <span class="row__text">
             <span class="row__title">Calendários e Brindes</span>
             <span class="row__desc">Calendário de mesa, squeezes, bottons, adesivos e prendedores de gravata.</span>
           </span>
         </a>
-        <a class="row" href="produtos/iluminacao-natalina.html">
+        <a class="row" href="{% url 'catalogo:produto' 'iluminacao-natalina' %}">
           <span class="row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L6.2 6.8l4-.6z"/><path d="M12 15v6.5M8.5 21.5h7"/></svg></span>
           <span class="row__text">
             <span class="row__title">Iluminação Natalina</span>
@@ -327,35 +318,7 @@
     <path class="waves__front" d="M0 160c200-50 380-40 560 0s360 50 520 10 240-40 360-20v70H0z"/>
   </svg>
 
-  <!-- rodape:inicio -->
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__brand">
-        <img src="assets/logo-caicara-branco.png" width="303" height="497" alt="Rede Caiçara">
-        <p>Temos as soluções para os seus projetos.</p>
-      </div>
-      <div class="footer__col">
-        <h2 class="footer__title">Fale com a gente</h2>
-        <a class="footer__link" href="https://wa.me/557196674143?text=Ol%C3%A1%21%20Vim%20pelo%20cat%C3%A1logo%20digital%20da%20Rede%20Cai%C3%A7ara." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1.2-.9.8c-1-.5-1.8-1.3-2.3-2.3l.8-.9L11 8z"/></svg>
-          WhatsApp (71) 9667-4143
-        </a>
-        <a class="footer__link" href="https://www.instagram.com/redecaicara.oficial/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
-          @redecaicara.oficial
-        </a>
-      </div>
-      <nav class="footer__col" aria-label="Rodapé">
-        <h2 class="footer__title">Navegue</h2>
-        <a class="footer__link" href="catalogo.html">Catálogo completo</a>
-        <a class="footer__link" href="index.html#sistemas-titulo">Sistemas</a>
-        <a class="footer__link" href="index.html#servicos-titulo">Serviços</a>
-        <a class="footer__link" href="index.html#produtos-titulo">Produtos</a>
-      </nav>
-    </div>
-    <p class="footer__copy">© 2026 Rede Caiçara. Imagens ilustrativas.</p>
-  </footer>
-  <!-- rodape:fim -->
+  {% include "partials/footer.html" %}
 
   <script>
     // Cada sistema abre no seu subdomínio: https://<subdominio>.<DOMINIO>
@@ -371,6 +334,4 @@
     }
     aplicarSubdominios(DOMINIO);
   </script>
-
-</body>
-</html>
+{% endblock %}

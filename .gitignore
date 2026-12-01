@@ -389,3 +389,10 @@ $RECYCLE.BIN/
 # Claude Code (pasta inteira ignorada, como já estava no main)
 # =====================================================================
 .claude/
+
+# =====================================================================
+# Django: arquivos gerados e enviados
+# =====================================================================
+staticfiles/
+media/*
+!media/.gitkeep

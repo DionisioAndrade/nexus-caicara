@@ -1,24 +1,18 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo completo — Rede Caiçara</title>
-  <meta name="description" content="Folheie o catálogo completo de produtos e serviços da Rede Caiçara.">
-  <meta name="theme-color" content="#004bda">
-  <link rel="icon" href="assets/logo-caicara.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
-</head>
-<body class="catalog">
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Catálogo completo — Rede Caiçara{% endblock %}
+{% block description %}Folheie o catálogo completo de produtos e serviços da Rede Caiçara.{% endblock %}
+{% block body_class %}catalog{% endblock %}
+{% block animacao %}{% endblock %}
+
+{% block content %}
   <header class="topbar">
-    <a class="topbar__back" href="index.html" aria-label="Voltar para a home">
+    <a class="topbar__back" href="{% url 'catalogo:home' %}" aria-label="Voltar para a home">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M11 6l-6 6 6 6"/>
       </svg>
-      <img src="assets/logo-caicara-branco.png" width="303" height="497" alt="">
+      <img src="{% static 'imgs/logo-caicara-branco.png' %}" width="303" height="497" alt="">
     </a>
     <h1 class="topbar__title">Catálogo completo</h1>
     <div class="zoom" role="group" aria-label="Zoom">
@@ -34,7 +28,7 @@
   </header>
 
   <main class="reader">
-    <div class="book" id="livro" data-mode="single" tabindex="0" role="group" aria-roledescription="revista" aria-label="Catálogo da Rede Caiçara">
+    <div class="book" id="livro" data-mode="single" data-paginas="{% static 'imgs/catalogo/' %}" data-sons="{% static 'sons/' %}" tabindex="0" role="group" aria-roledescription="revista" aria-label="Catálogo da Rede Caiçara">
       <div class="sheet sheet--left"><img alt="" decoding="async"></div>
       <div class="sheet sheet--right"><img alt="" decoding="async"></div>
     </div>
@@ -61,6 +55,5 @@
     </button>
   </footer>
 
-  <script src="assets/catalogo.js"></script>
-</body>
-</html>
+  <script src="{% static 'js/catalogo.js' %}"></script>
+{% endblock %}

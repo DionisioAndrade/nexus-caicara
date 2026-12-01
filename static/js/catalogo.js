@@ -2,7 +2,8 @@
 (() => {
   const TOTAL = 16;
   const DURACAO = 700;
-  const src = (i) => `assets/catalogo/pagina-${String(i + 1).padStart(2, "0")}.webp`;
+  // As pastas das páginas e dos sons vêm do HTML (data-paginas / data-sons no #livro).
+  const src = (i) => `${livro.dataset.paginas}pagina-${String(i + 1).padStart(2, "0")}.webp`;
 
   const livro = document.getElementById("livro");
   const esq = livro.querySelector(".sheet--left img");
@@ -46,7 +47,7 @@
   }
 
   // Som de papel virando: quatro gravações de virada, sorteadas a cada página.
-  const ARQUIVOS_SOM = [1, 2, 3, 4].map((n) => `assets/sons/virar-pagina-${n}.mp3`);
+  const ARQUIVOS_SOM = [1, 2, 3, 4].map((n) => `${livro.dataset.sons}virar-pagina-${n}.mp3`);
   const baixados = ARQUIVOS_SOM.map((url) =>
     fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
   const sons = [];

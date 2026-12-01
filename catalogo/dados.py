@@ -1,4 +1,6 @@
-# Dados dos produtos, lidos do catálogo (o PDF não tem camada de texto: transcrição manual).
+# Dados do site: contatos e produtos.
+# Os produtos foram lidos do catálogo (o PDF não tem camada de texto: transcrição manual).
+# As fotos ficam em static/imgs/produtos/<slug>-<n>.webp e são geradas por scripts/recortar_produtos.py.
 # Cada item: (nome, legenda do catálogo, página do catálogo, recorte x0,y0,x1,y1 na página de 1240x1754 px)
 WHATSAPP = "557196674143"          # +55 71 9667-4143
 WHATSAPP_EXIBICAO = "(71) 9667-4143"

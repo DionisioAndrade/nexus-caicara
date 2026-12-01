@@ -1,0 +1,29 @@
+{% load static %}
+  {# Rodapé com os contatos (os mesmos da última página do catálogo). Dados: catalogo/dados.py #}
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="{% static 'imgs/logo-caicara-branco.png' %}" width="303" height="497" alt="Rede Caiçara">
+        <p>Temos as soluções para os seus projetos.</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Fale com a gente</h2>
+        <a class="footer__link" href="https://wa.me/{{ contato.whatsapp }}?text={{ 'Olá! Vim pelo catálogo digital da Rede Caiçara.'|urlencode:'' }}" target="_blank" rel="noopener">
+          {% include "partials/icone_whatsapp.html" %}
+          WhatsApp {{ contato.whatsapp_exibicao }}
+        </a>
+        <a class="footer__link" href="https://www.instagram.com/{{ contato.instagram }}/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+          @{{ contato.instagram }}
+        </a>
+      </div>
+      <nav class="footer__col" aria-label="Rodapé">
+        <h2 class="footer__title">Navegue</h2>
+        <a class="footer__link" href="{% url 'catalogo:catalogo' %}">Catálogo completo</a>
+        <a class="footer__link" href="{% url 'catalogo:home' %}#sistemas-titulo">Sistemas</a>
+        <a class="footer__link" href="{% url 'catalogo:home' %}#servicos-titulo">Serviços</a>
+        <a class="footer__link" href="{% url 'catalogo:home' %}#produtos-titulo">Produtos</a>
+      </nav>
+    </div>
+    <p class="footer__copy">© {% now "Y" %} Rede Caiçara. Imagens ilustrativas.</p>
+  </footer>

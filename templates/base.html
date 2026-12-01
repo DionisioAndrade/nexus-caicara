@@ -1,0 +1,20 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rede Caiçara{% endblock %}</title>
+  <meta name="description" content="{% block description %}Catálogo digital da Rede Caiçara: informações, produtos e serviços.{% endblock %}">
+  <meta name="theme-color" content="#004bda">
+  <link rel="icon" href="{% static 'imgs/logo-caicara.jpg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {# Animação de entrada dos cards; o visualizador da revista não usa. #}
+  {% block animacao %}<script src="{% static 'js/animar.js' %}"></script>{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block content %}{% endblock %}
+</body>
+</html>

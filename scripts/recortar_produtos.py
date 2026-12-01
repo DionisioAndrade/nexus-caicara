@@ -1,7 +1,7 @@
 """Recorta do PDF do catálogo a foto de cada item de produto.
 
 Uso: python scripts/recortar_produtos.py "caminho/do/catalogo.pdf" [folha-de-conferencia.png]
-Gera assets/produtos/<slug>-<n>.webp a partir dos recortes definidos em produtos_dados.py.
+Gera static/imgs/produtos/<slug>-<n>.webp a partir dos recortes definidos em catalogo/dados.py.
 """
 import os
 import sys
@@ -9,16 +9,15 @@ import sys
 import pymupdf
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, os.path.dirname(__file__))
-from produtos_dados import PRODUTOS  # noqa: E402
-
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+from catalogo.dados import PRODUTOS  # noqa: E402
 LARGURA_PAGINA = 1240  # largura, em px, da página usada para medir os recortes
 
 
 def main():
     pdf = pymupdf.open(sys.argv[1])
-    destino = os.path.join(RAIZ, "assets", "produtos")
+    destino = os.path.join(RAIZ, "static", "imgs", "produtos")
     os.makedirs(destino, exist_ok=True)
     miniaturas = []
     for produto in PRODUTOS:
