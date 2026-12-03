@@ -4,46 +4,70 @@
 {% block title %}{{ produto.nome }} — Rede Caiçara{% endblock %}
 {% block description %}{{ produto.resumo }}{% endblock %}
 {% block body_class %}product{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/produto.css' %}">{% endblock %}
 
 {% block content %}
-  <header class="topbar">
-    <a class="topbar__back" href="{% url 'catalogo:home' %}#produtos-titulo" aria-label="Voltar para a home">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5M11 6l-6 6 6 6"/>
-      </svg>
-      <img src="{% static 'imgs/logo-caicara-branco.png' %}" width="303" height="497" alt="">
-    </a>
-    <p class="topbar__title">Produtos</p>
+  <header class="product-header">
+    <div class="product-shell product-header__inner">
+      <a class="assinatura" href="{% url 'catalogo:home' %}" aria-label="Rede Caiçara, página inicial">
+        <span class="vela" aria-hidden="true"></span>
+        <span>Rede <strong>Caiçara</strong></span>
+      </a>
+      <a class="product-contact" href="https://wa.me/{{ contato.whatsapp }}?text={{ mensagem|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Quero adquirir pelo WhatsApp">
+        {% include "partials/icone_whatsapp.html" %}
+        Quero adquirir
+      </a>
+    </div>
   </header>
 
-  <main class="product__main">
-    <h1 class="product__title">{{ produto.nome }}</h1>
-    <p class="product__lead">{{ produto.texto }}</p>
+  <main>
+    <section class="product-hero" aria-labelledby="produto-titulo">
+      <div class="product-shell product-hero__inner">
+        <div>
+          <a class="product-hero__back" href="{% url 'catalogo:home' %}#produtos-titulo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+            Todos os produtos
+          </a>
+          <h1 class="product__title" id="produto-titulo">{{ produto.nome }}</h1>
+          <p class="product__lead">{{ produto.texto }}</p>
+          <a class="product-hero__link" href="{% url 'catalogo:catalogo' %}#p={{ produto.pagina }}">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a7 7 0 0 0-4-1.5H3v14h5a7 7 0 0 1 4 1.5 7 7 0 0 1 4-1.5h5v-14h-5A7 7 0 0 0 12 6v14"/></svg>
+            Ver página {{ produto.pagina }} do catálogo
+          </a>
+        </div>
+        <div class="product-hero__preview" aria-hidden="true">
+          <img src="{% static pagina_catalogo %}" width="1240" height="1754" alt="" decoding="async">
+        </div>
+      </div>
+    </section>
 
-    <ul class="items">
-      {% for item in itens %}
-        <li class="item">
-          <div class="item__foto" style="background:{{ item.fundo }}">
-            <img src="{% static item.foto %}" width="{{ item.largura }}" height="{{ item.altura }}" alt="{{ item.nome }}" loading="lazy">
-          </div>
-          <h2 class="item__nome">{{ item.nome }}</h2>
-          {% if item.legenda %}<p class="item__desc">{{ item.legenda }}</p>{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-
-    <p class="product__note">
-      Imagens ilustrativas.
-      <a href="{% url 'catalogo:catalogo' %}#p={{ produto.pagina }}">Ver no catálogo (página {{ produto.pagina }})</a>
-    </p>
+    <section class="product-shell product-gallery" aria-labelledby="itens-titulo">
+      {% if produto.slug == "iluminacao-natalina" %}
+        <h2 class="product-gallery__title" id="itens-titulo">Referências de iluminação</h2>
+        {% with item=itens.0 %}
+          <figure class="item product-gallery__panorama">
+            <img src="{% static item.foto %}" width="{{ item.largura }}" height="{{ item.altura }}" alt="Árvores iluminadas e enfeites natalinos suspensos sobre uma avenida" loading="lazy" decoding="async">
+            <figcaption>Decoração natalina em praças e avenidas</figcaption>
+          </figure>
+        {% endwith %}
+      {% else %}
+        <h2 class="product-gallery__title" id="itens-titulo">Itens desta categoria</h2>
+        <ul class="items">
+          {% for item in itens %}
+            <li class="item">
+              <div class="item__foto"{% if item.mascara %} style="--foto-mascara: url('{% static item.mascara %}')"{% endif %}>
+                <img src="{% static item.foto %}" width="{{ item.largura }}" height="{{ item.altura }}" alt="{{ item.nome }}" loading="lazy" decoding="async">
+              </div>
+              <div class="item__body">
+                <h3 class="item__nome">{{ item.nome }}</h3>
+                {% if item.legenda %}<p class="item__desc">{{ item.legenda }}</p>{% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
   </main>
 
   {% include "partials/footer.html" %}
-
-  <div class="cta">
-    <a class="cta__btn" href="https://wa.me/{{ contato.whatsapp }}?text={{ mensagem|urlencode:'' }}" target="_blank" rel="noopener">
-      {% include "partials/icone_whatsapp.html" %}
-      Quero adquirir
-    </a>
-  </div>
 {% endblock %}

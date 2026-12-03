@@ -11,7 +11,11 @@ PRODUTOS_POR_SLUG = {p["slug"]: p for p in PRODUTOS}
 
 
 def home(request):
-    return render(request, "catalogo/home.html")
+    produtos = [
+        {**produto, **_foto_produto(produto["slug"], 1)}
+        for produto in PRODUTOS
+    ]
+    return render(request, "catalogo/home.html", {"produtos": produtos})
 
 
 def catalogo(request):
@@ -20,12 +24,17 @@ def catalogo(request):
 
 
 @lru_cache(maxsize=None)
-def _dados_da_foto(caminho_static):
-    """Tamanho da foto e cor do canto (usada como fundo, para a imagem não ficar com faixas)."""
-    with Image.open(settings.BASE_DIR / "static" / caminho_static) as img:
+def _foto_produto(slug, numero):
+    nome = f"{slug}-{numero}"
+    foto = f"imgs/produtos/{nome}.webp"
+    mascara = f"imgs/produtos/mascaras/{nome}.png"
+    pasta_static = settings.BASE_DIR / "static"
+    with Image.open(pasta_static / foto) as img:
         largura, altura = img.size
-        r, g, b = img.convert("RGB").getpixel((3, 3))
-    return largura, altura, f"#{r:02x}{g:02x}{b:02x}"
+    return {
+        "foto": foto, "largura": largura, "altura": altura,
+        "mascara": mascara if (pasta_static / mascara).is_file() else None,
+    }
 
 
 def produto(request, slug):
@@ -35,14 +44,12 @@ def produto(request, slug):
 
     itens = []
     for n, (nome, legenda, _pagina, _recorte) in enumerate(dados["itens"], 1):
-        foto = f"imgs/produtos/{slug}-{n}.webp"
-        largura, altura, fundo = _dados_da_foto(foto)
-        itens.append({"nome": nome, "legenda": legenda, "foto": foto,
-                      "largura": largura, "altura": altura, "fundo": fundo})
+        itens.append({"nome": nome, "legenda": legenda, **_foto_produto(slug, n)})
 
     nome_produto = dados["nome"]
     return render(request, "catalogo/produto.html", {
         "produto": dados,
         "itens": itens,
+        "pagina_catalogo": f"imgs/catalogo/pagina-{dados['pagina']:02d}.webp",
         "mensagem": f"Olá! Vim pelo catálogo digital da Rede Caiçara e quero adquirir: {nome_produto}.",
     })

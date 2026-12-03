@@ -1,7 +1,7 @@
 // Títulos e cartões surgem uma vez, ao entrar na área visível.
 // Carregado no <head> para preparar a animação antes da primeira pintura.
 (() => {
-  const SELETOR = ".item, .inicio :is(.section__title, .tile, .row)";
+  const SELETOR = ".item, .inicio :is(.section__title, .tile, .row, .product-card)";
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (semMovimento || !("IntersectionObserver" in window)) return; // sem animação: tudo visível
 
