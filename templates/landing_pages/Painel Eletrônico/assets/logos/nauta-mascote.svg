@@ -1,0 +1,155 @@
+<svg width="420" height="340" viewBox="-24 -26 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Mascote 3D - base (olhos abertos)</title>
+<style>
+  .bob  { animation: bob 3s ease-in-out infinite; }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes bob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+
+<defs>
+  <!-- casco: branco macio, luz de cima/esquerda -->
+  <radialGradient id="shell" cx="0.36" cy="0.26" r="0.9">
+    <stop offset="0"    stop-color="#FFFFFF"/>
+    <stop offset="0.55" stop-color="#F4F6FB"/>
+    <stop offset="0.85" stop-color="#E0E5F0"/>
+    <stop offset="1"    stop-color="#C9D0E2"/>
+  </radialGradient>
+  <!-- sombra interna difusa nas bordas de baixo/direita (oclusão) -->
+  <filter id="clay" x="-10%" y="-10%" width="120%" height="120%">
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feGaussianBlur in="inv" stdDeviation="16"/>
+    <feOffset dx="-10" dy="-16" result="off"/>
+    <feFlood flood-color="#7C86B0" flood-opacity=".55"/>
+    <feComposite in2="off" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="shade"/>
+    <feGaussianBlur in="inv" stdDeviation="6"/>
+    <feOffset dx="6" dy="8" result="off2"/>
+    <feFlood flood-color="#FFFFFF" flood-opacity=".9"/>
+    <feComposite in2="off2" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="rim"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="rim"/></feMerge>
+  </filter>
+
+  <!-- tela -->
+  <radialGradient id="screen" cx="0.4" cy="0.3" r="0.9">
+    <stop offset="0"   stop-color="#2A3A63"/>
+    <stop offset="0.55" stop-color="#16213F"/>
+    <stop offset="1"   stop-color="#0A1022"/>
+  </radialGradient>
+  <filter id="sunken" x="-10%" y="-10%" width="120%" height="120%">
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feGaussianBlur in="inv" stdDeviation="7"/>
+    <feOffset dx="3" dy="9" result="off"/>
+    <feFlood flood-color="#000000" flood-opacity=".75"/>
+    <feComposite in2="off" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge>
+  </filter>
+  <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#B9C1D6"/>
+    <stop offset="1" stop-color="#FFFFFF"/>
+  </linearGradient>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".30"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="screenClip">
+    <rect x="56.9" y="67.07" width="256.09" height="162.6" rx="67.07"/>
+  </clipPath>
+
+  <!-- vermelho macio -->
+  <linearGradient id="earL" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0"   stop-color="#FF8E8E"/>
+    <stop offset="0.5" stop-color="#F34D4D"/>
+    <stop offset="1"   stop-color="#B8283A"/>
+  </linearGradient>
+  <linearGradient id="earR" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0"   stop-color="#E8474F"/>
+    <stop offset="0.5" stop-color="#D93A45"/>
+    <stop offset="1"   stop-color="#9E1F33"/>
+  </linearGradient>
+  <linearGradient id="chin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF7C7C"/>
+    <stop offset="1" stop-color="#D63542"/>
+  </linearGradient>
+  <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF7A7A"/>
+    <stop offset="1" stop-color="#E8383F"/>
+  </linearGradient>
+  <radialGradient id="blush">
+    <stop offset="0" stop-color="#FF6B8A" stop-opacity=".75"/>
+    <stop offset="1" stop-color="#FF6B8A" stop-opacity="0"/>
+  </radialGradient>
+
+  <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur7" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="neon"  x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+
+<g class="bob"><g>
+
+  <!-- orelhas (atrás do casco) -->
+  <g id="ear-l">
+    <rect x="-4" y="104" width="44" height="90" rx="20" fill="url(#earL)"/>
+    <rect x="4" y="114" width="9" height="40" rx="4.5" fill="#FFFFFF" opacity=".45" filter="url(#blur4)"/>
+  </g>
+  <g id="ear-r">
+    <rect x="332" y="104" width="44" height="90" rx="20" fill="url(#earR)"/>
+    <rect x="358" y="114" width="7" height="34" rx="3.5" fill="#FFFFFF" opacity=".25" filter="url(#blur4)"/>
+  </g>
+
+  <!-- casco -->
+  <rect x="24" y="4" width="324" height="290" rx="112" fill="url(#shell)" filter="url(#clay)"/>
+  <g id="spec">
+    <ellipse cx="112" cy="38" rx="52" ry="16" fill="#FFFFFF" opacity=".95" filter="url(#blur7)" transform="rotate(-16 112 38)"/>
+    <ellipse cx="66" cy="96" rx="9" ry="22" fill="#FFFFFF" opacity=".8" filter="url(#blur4)" transform="rotate(18 66 96)"/>
+  </g>
+
+  <!-- tela -->
+  <g id="screen">
+    <!-- borda rebaixada (lábio onde a tela encaixa) -->
+    <rect x="50.9" y="61.07" width="268.09" height="174.6" rx="73" fill="url(#lip)" opacity=".9"/>
+    <rect x="56.9" y="67.07" width="256.09" height="162.6" rx="67.07" fill="url(#screen)" filter="url(#sunken)"/>
+
+    <g clip-path="url(#screenClip)">
+      <g id="face">
+        <ellipse cx="96"  cy="176" rx="28" ry="15" fill="url(#blush)" opacity=".55"/>
+        <ellipse cx="274" cy="176" rx="28" ry="15" fill="url(#blush)" opacity=".55"/>
+
+        <g class="glow" filter="url(#neon)" fill="#FF4F4F">
+          <rect x="105" y="99" width="32" height="64" rx="16"/>
+          <rect x="233" y="99" width="32" height="64" rx="16"/>
+          <path d="M158 183C168 196 175 198 186 198C197 198 205 196 214 183" stroke="#FF4F4F" stroke-width="15" stroke-linecap="round"/>
+        </g>
+
+        <g id="eyes">
+          <rect x="107.7" y="101.6" width="26.4" height="58.9" rx="13.2" fill="url(#eye)"/>
+          <rect x="235.8" y="101.6" width="26.4" height="58.9" rx="13.2" fill="url(#eye)"/>
+          <!-- reflexos -->
+          <rect x="113" y="107" width="7" height="18" rx="3.5" fill="#FFFFFF" opacity=".85"/>
+          <rect x="241" y="107" width="7" height="18" rx="3.5" fill="#FFFFFF" opacity=".85"/>
+          <circle cx="127" cy="148" r="2.6" fill="#FFFFFF" opacity=".5"/>
+          <circle cx="255" cy="148" r="2.6" fill="#FFFFFF" opacity=".5"/>
+        </g>
+        <g id="mouth">
+          <path d="M160.6 182.9C160.6 182.9 170.2 195.1 186.8 195.1C203.5 195.1 211.4 182.9 211.4 182.9" stroke="#FF5C5C" stroke-width="12" stroke-linecap="round"/>
+          <path d="M168 187C174 191 180 192 186 192C194 192 200 190 204 187" stroke="#FFD2D2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        </g>
+      </g>
+
+      <!-- vidro: reflexo grande e suave -->
+      <path d="M66 128 C74 84 116 74 186 74 C240 74 280 80 300 104 C252 96 186 98 136 110 C102 118 80 124 66 128Z" fill="url(#gloss)"/>
+      <ellipse cx="96" cy="94" rx="18" ry="7" fill="#FFFFFF" opacity=".35" filter="url(#blur4)" transform="rotate(-20 96 94)"/>
+    </g>
+  </g>
+
+  <!-- detalhe do queixo -->
+  <g id="chin">
+    <rect x="148" y="250" width="76" height="17" rx="8.5" fill="url(#chin)"/>
+    <rect x="158" y="252.5" width="44" height="4" rx="2" fill="#FFFFFF" opacity=".5"/>
+  </g>
+
+</g></g>
+</svg>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus GED | Gestão de processos, documentos e atendimento</title>
+  <meta name="description" content="Nexus GED reúne protocolos, processos, documentos, assinatura, quadros de trabalho e portal do cidadão em uma única plataforma, com auditoria e isolamento por instituição.">
+  <meta name="theme-color" content="#4059d8">
+  <link rel="icon" href="assets/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Nexus GED, voltar ao início">
+        <img src="assets/img/nexus-mark.svg" alt="" width="36" height="36">
+        <span>Nexus <strong>GED</strong></span>
+      </a>
+
+      <nav class="main-nav" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#assinatura">Assinatura</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+        <a href="#contato" class="btn btn-primary nav-cta">Solicitar demonstração</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <!-- Foto do notebook; a tela do sistema é encaixada em perspectiva pelo script (data-quad = cantos da tela em %) -->
+      <div class="hero-media device-stage" aria-hidden="true">
+        <img src="assets/img/hero-notebook.webp"
+             srcset="assets/img/hero-notebook-md.webp 1400w, assets/img/hero-notebook.webp 2400w"
+             sizes="(max-width: 920px) 200vw, 118vw"
+             alt="" width="2400" height="1350">
+        <div class="device-screen app-screen" data-quad="43.90,37.149 76.44,35.478 75.16,80.697 42.24,76.431" data-size="1024x640">
+          <aside class="as-side">
+            <div class="as-brand"><img src="assets/img/nexus-mark.svg" alt=""><span>Nexus <b>GED</b></span></div>
+            <nav>
+              <span class="on"><i class="ph-light ph-squares-four"></i>Painel</span>
+              <span><i class="ph-light ph-tray"></i>Protocolos<em>12</em></span>
+              <span><i class="ph-light ph-flow-arrow"></i>Processos</span>
+              <span><i class="ph-light ph-file-text"></i>Documentos</span>
+              <span><i class="ph-light ph-kanban"></i>Quadros</span>
+              <span><i class="ph-light ph-users-three"></i>Portal</span>
+            </nav>
+            <div class="as-unit"><b>SA</b><div>Secretaria de<br>Administração</div></div>
+          </aside>
+          <div class="as-main">
+            <div class="as-top">
+              <div class="as-search"><i class="ph-light ph-magnifying-glass"></i>Buscar protocolos, processos e documentos</div>
+              <i class="ph-light ph-bell"></i>
+            </div>
+            <div class="as-body">
+              <h4>Painel da unidade</h4>
+              <div class="as-kpis">
+                <div><small>Protocolos abertos</small><strong>128</strong><span class="up">+14 na semana</span></div>
+                <div><small>Processos em andamento</small><strong>46</strong><span>9 com prazo próximo</span></div>
+                <div><small>Aguardando assinatura</small><strong>7</strong><span>3 atribuídos a você</span></div>
+                <div><small>Concluídos no mês</small><strong>212</strong><span class="up">+8% que o mês anterior</span></div>
+              </div>
+              <div class="as-cols">
+                <div class="as-card">
+                  <h5>Protocolos recentes</h5>
+                  <div class="as-row"><b>2026/00418</b><span>Solicitação de alvará</span><i class="tag tag-blue">Em análise</i></div>
+                  <div class="as-row"><b>2026/00417</b><span>Pedido de certidão</span><i class="tag tag-green">Concluído</i></div>
+                  <div class="as-row"><b>2026/00416</b><span>Revisão de cadastro</span><i class="tag tag-yellow">Aguardando</i></div>
+                  <div class="as-row"><b>2026/00415</b><span>Recurso administrativo</span><i class="tag tag-coral">Prazo próximo</i></div>
+                  <div class="as-row"><b>2026/00414</b><span>Solicitação de vistoria</span><i class="tag tag-blue">Encaminhado</i></div>
+                  <div class="as-row"><b>2026/00413</b><span>Pedido de informação</span><i class="tag tag-green">Concluído</i></div>
+                  <div class="as-row"><b>2026/00412</b><span>Licença ambiental</span><i class="tag tag-yellow">Aguardando</i></div>
+                </div>
+                <div class="as-card">
+                  <h5>Para assinar</h5>
+                  <div class="as-doc"><i class="ph-light ph-file-pdf"></i><div><b>Parecer técnico 87/2026</b><small>Versão 3 · 1 de 2 assinaturas</small></div></div>
+                  <div class="as-doc"><i class="ph-light ph-file-text"></i><div><b>Ofício 112/2026</b><small>Versão 1 · aguardando você</small></div></div>
+                  <div class="as-doc"><i class="ph-light ph-file-doc"></i><div><b>Termo de referência</b><small>Versão 2 · em revisão</small></div></div>
+                  <div class="as-doc"><i class="ph-light ph-file-pdf"></i><div><b>Relatório mensal</b><small>Versão 1 · 2 de 2 assinaturas</small></div></div>
+                  <span class="as-btn">Revisar e assinar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="ph-light ph-folders"></i> Gestão eletrônica de documentos e processos</span>
+          <h1>Do protocolo ao arquivo, <span class="text-gradient">sem perder o fio</span> da história.</h1>
+          <p class="lead">
+            O Nexus GED reúne protocolos, processos, documentos, assinaturas e o atendimento ao cidadão
+            em um só espaço de trabalho. Cada decisão fica ligada ao seu histórico, com permissões,
+            auditoria e isolamento por instituição.
+          </p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary btn-lg">Solicitar demonstração <i class="ph-light ph-arrow-right"></i></a>
+            <a href="#recursos" class="btn btn-ghost btn-lg">Conhecer os recursos</a>
+          </div>
+          <ul class="hero-checks">
+            <li><i class="ph-fill ph-check-circle"></i> Auditoria e versões</li>
+            <li><i class="ph-fill ph-check-circle"></i> Isolamento institucional</li>
+            <li><i class="ph-fill ph-check-circle"></i> PDF e Word</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA DE MÓDULOS ============ -->
+    <section class="modules-strip" aria-label="Módulos da plataforma">
+      <div class="container">
+        <ul class="strip-list">
+          <li><i class="ph-light ph-tray"></i> Protocolos</li>
+          <li><i class="ph-light ph-flow-arrow"></i> Processos</li>
+          <li><i class="ph-light ph-file-text"></i> Documentos</li>
+          <li><i class="ph-light ph-signature"></i> Assinatura</li>
+          <li><i class="ph-light ph-kanban"></i> Quadros</li>
+          <li><i class="ph-light ph-users-three"></i> Portal do cidadão</li>
+          <li><i class="ph-light ph-sparkle"></i> Assistente de IA</li>
+          <li><i class="ph-light ph-shield-check"></i> Governança</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Um percurso contínuo, da solicitação ao arquivo</h2>
+          <p>O mesmo registro acompanha cada etapa. Nada de planilhas paralelas, e-mails perdidos ou pastas físicas circulando entre setores.</p>
+        </header>
+
+        <ol class="flow">
+          <li class="flow-step reveal">
+            <span class="flow-num">01</span>
+            <div class="flow-icon"><i class="ph-light ph-tray-arrow-down"></i></div>
+            <h3>Solicitação</h3>
+            <p>A demanda chega pelo portal do cidadão ou é registrada pela equipe e recebe um número de protocolo.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-num">02</span>
+            <div class="flow-icon"><i class="ph-light ph-arrows-split"></i></div>
+            <h3>Tramitação</h3>
+            <p>O protocolo vira processo, segue entre unidades e passa pelos fluxos de aprovação definidos pela instituição.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-num">03</span>
+            <div class="flow-icon"><i class="ph-light ph-pen-nib"></i></div>
+            <h3>Documento</h3>
+            <p>Pareceres e ofícios são escritos no editor, revisados, versionados e assinados sem sair da plataforma.</p>
+          </li>
+          <li class="flow-step reveal">
+            <span class="flow-num">04</span>
+            <div class="flow-icon"><i class="ph-light ph-archive"></i></div>
+            <h3>Arquivo</h3>
+            <p>Tudo é classificado, preservado com histórico e disponível para consulta, download e exportação.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ RECURSOS (ABAS) ============ -->
+    <section class="section section-soft" id="recursos">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Recursos</span>
+          <h2>Tudo o que a instituição precisa, conectado</h2>
+          <p>Módulos que conversam entre si: o documento sabe a qual processo pertence, e o processo sabe de onde veio.</p>
+        </header>
+
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Módulos do Nexus GED">
+            <button class="tab" role="tab" id="tab-protocolos" aria-controls="painel-protocolos" aria-selected="true"><i class="ph-light ph-tray"></i> Protocolos</button>
+            <button class="tab" role="tab" id="tab-processos" aria-controls="painel-processos" aria-selected="false" tabindex="-1"><i class="ph-light ph-flow-arrow"></i> Processos</button>
+            <button class="tab" role="tab" id="tab-documentos" aria-controls="painel-documentos" aria-selected="false" tabindex="-1"><i class="ph-light ph-file-text"></i> Documentos</button>
+            <button class="tab" role="tab" id="tab-quadros" aria-controls="painel-quadros" aria-selected="false" tabindex="-1"><i class="ph-light ph-kanban"></i> Quadros</button>
+            <button class="tab" role="tab" id="tab-portal" aria-controls="painel-portal" aria-selected="false" tabindex="-1"><i class="ph-light ph-users-three"></i> Portal do cidadão</button>
+          </div>
+
+          <!-- Protocolos -->
+          <div class="tab-panel" role="tabpanel" id="painel-protocolos" aria-labelledby="tab-protocolos">
+            <div class="panel-copy">
+              <h3>Registro e tramitação de protocolos</h3>
+              <p>Registre solicitações, encaminhe ao setor responsável e acompanhe o andamento com um histórico completo de movimentações.</p>
+              <ul class="check-list">
+                <li><i class="ph-fill ph-check-circle"></i> Entrada de solicitações internas e públicas</li>
+                <li><i class="ph-fill ph-check-circle"></i> Encaminhamento entre setores e unidades</li>
+                <li><i class="ph-fill ph-check-circle"></i> Histórico de movimentações com data e responsável</li>
+                <li><i class="ph-fill ph-check-circle"></i> Conversão de protocolo em processo</li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <div class="mock mock-list" aria-hidden="true">
+                <div class="mock-bar"><span></span><span></span><span></span><em>Protocolos</em></div>
+                <div class="mock-row"><b>2026/00418</b><span>Solicitação de alvará</span><i class="tag tag-blue">Em análise</i></div>
+                <div class="mock-row"><b>2026/00417</b><span>Pedido de certidão</span><i class="tag tag-green">Concluído</i></div>
+                <div class="mock-row"><b>2026/00416</b><span>Revisão de cadastro</span><i class="tag tag-yellow">Aguardando</i></div>
+                <div class="mock-row"><b>2026/00415</b><span>Recurso administrativo</span><i class="tag tag-coral">Prazo próximo</i></div>
+                <div class="mock-row"><b>2026/00414</b><span>Solicitação de vistoria</span><i class="tag tag-blue">Encaminhado</i></div>
+              </div>
+              <p class="mock-note">Tela ilustrativa</p>
+            </div>
+          </div>
+
+          <!-- Processos -->
+          <div class="tab-panel" role="tabpanel" id="painel-processos" aria-labelledby="tab-processos" hidden>
+            <div class="panel-copy">
+              <h3>Contexto para cada decisão</h3>
+              <p>Reúna informações, documentos e responsáveis do processo administrativo e organize as etapas com fluxos de aprovação.</p>
+              <ul class="check-list">
+                <li><i class="ph-fill ph-check-circle"></i> Tipos de processo e fluxos de aprovação publicados</li>
+                <li><i class="ph-fill ph-check-circle"></i> Tramitação manual disponível em todos os planos</li>
+                <li><i class="ph-fill ph-check-circle"></i> Documentos vinculados ao processo</li>
+                <li><i class="ph-fill ph-check-circle"></i> Responsáveis e prazos visíveis</li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <div class="mock mock-flow" aria-hidden="true">
+                <div class="mock-bar"><span></span><span></span><span></span><em>Fluxo de aprovação</em></div>
+                <div class="wf">
+                  <div class="wf-node done"><i class="ph-light ph-check"></i> Abertura</div>
+                  <div class="wf-line"></div>
+                  <div class="wf-node done"><i class="ph-light ph-check"></i> Análise técnica</div>
+                  <div class="wf-line"></div>
+                  <div class="wf-node active"><i class="ph-light ph-hourglass"></i> Parecer jurídico</div>
+                  <div class="wf-line muted"></div>
+                  <div class="wf-node"><i class="ph-light ph-seal"></i> Decisão</div>
+                </div>
+              </div>
+              <p class="mock-note">Tela ilustrativa</p>
+            </div>
+          </div>
+
+          <!-- Documentos -->
+          <div class="tab-panel" role="tabpanel" id="painel-documentos" aria-labelledby="tab-documentos" hidden>
+            <div class="panel-copy">
+              <h3>Arquivos, versões e editor próprio</h3>
+              <p>Escreva no editor integrado, envie para revisão, compare versões e exporte em PDF ou Word, mantendo cada arquivo ligado ao seu histórico.</p>
+              <ul class="check-list">
+                <li><i class="ph-fill ph-check-circle"></i> Editor com salvamento automático e histórico</li>
+                <li><i class="ph-fill ph-check-circle"></i> Revisão, comparação e controle de versões</li>
+                <li><i class="ph-fill ph-check-circle"></i> Importação e exportação em PDF e Word</li>
+                <li><i class="ph-fill ph-check-circle"></i> Classificação e fila de retenção</li>
+              </ul>
+            </div>
+            <div class="panel-visual photo-visual">
+              <img src="assets/img/documentos.webp" alt="Mesa de trabalho vista de cima com notebook, caderno, café e folhas de papel" loading="lazy" width="1600" height="1067">
+              <div class="doc-card" aria-hidden="true">
+                <div class="doc-card-head">
+                  <i class="ph-light ph-file-text"></i>
+                  <div><b>Parecer técnico 87/2026</b><small>Processo 2026/0231 · Secretaria de Obras</small></div>
+                </div>
+                <ul class="doc-versions">
+                  <li class="current"><span>v3</span>Aprovado na revisão<i class="tag tag-green">2 assinaturas</i></li>
+                  <li><span>v2</span>Ajustes do jurídico<i class="tag tag-yellow">Revisado</i></li>
+                  <li><span>v1</span>Rascunho inicial<i class="tag tag-blue">Histórico</i></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quadros -->
+          <div class="tab-panel" role="tabpanel" id="painel-quadros" aria-labelledby="tab-quadros" hidden>
+            <div class="panel-copy">
+              <h3>Quadros de trabalho da equipe</h3>
+              <p>Organize tarefas em cartões e acompanhe a passagem pelas etapas, com uma visão compartilhada por toda a equipe.</p>
+              <ul class="check-list">
+                <li><i class="ph-fill ph-check-circle"></i> Cartões por etapa, com responsáveis e prazos</li>
+                <li><i class="ph-fill ph-check-circle"></i> Membros e observadores com permissões próprias</li>
+                <li><i class="ph-fill ph-check-circle"></i> Comentários e capas personalizadas</li>
+                <li><i class="ph-fill ph-check-circle"></i> Quadros arquivados não contam no limite</li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <div class="mock mock-kanban" aria-hidden="true">
+                <div class="mock-bar"><span></span><span></span><span></span><em>Quadro: Atendimento</em></div>
+                <div class="kb">
+                  <div class="kb-col">
+                    <h4>A fazer <b>3</b></h4>
+                    <div class="kb-card"><i class="dot coral"></i>Responder ofício 112</div>
+                    <div class="kb-card"><i class="dot yellow"></i>Atualizar cadastro</div>
+                    <div class="kb-card"><i class="dot blue"></i>Reunião de alinhamento</div>
+                  </div>
+                  <div class="kb-col">
+                    <h4>Em andamento <b>2</b></h4>
+                    <div class="kb-card"><i class="dot blue"></i>Parecer de licitação</div>
+                    <div class="kb-card"><i class="dot green"></i>Revisar contrato</div>
+                  </div>
+                  <div class="kb-col">
+                    <h4>Concluído <b>2</b></h4>
+                    <div class="kb-card done"><i class="dot green"></i>Relatório mensal</div>
+                    <div class="kb-card done"><i class="dot green"></i>Publicar edital</div>
+                  </div>
+                </div>
+              </div>
+              <p class="mock-note">Tela ilustrativa</p>
+            </div>
+          </div>
+
+          <!-- Portal -->
+          <div class="tab-panel" role="tabpanel" id="painel-portal" aria-labelledby="tab-portal" hidden>
+            <div class="panel-copy">
+              <h3>Atendimento ao cidadão</h3>
+              <p>Pelo portal institucional, o cidadão envia solicitações com anexos e acompanha o andamento do protocolo, sem precisar ir até o balcão.</p>
+              <ul class="check-list">
+                <li><i class="ph-fill ph-check-circle"></i> Solicitações públicas com anexos</li>
+                <li><i class="ph-fill ph-check-circle"></i> Consulta de andamento pelo número do protocolo</li>
+                <li><i class="ph-fill ph-check-circle"></i> Endereço de atendimento próprio da instituição</li>
+                <li><i class="ph-fill ph-check-circle"></i> Aviso de privacidade integrado</li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <div class="phone-media device-stage" aria-hidden="true">
+                <img src="assets/img/portal-celular.webp" alt="" loading="lazy" width="1100" height="1320">
+                <div class="device-screen phone-screen" data-quad="29.3,12.542 70.7,12.542 70.7,87.375 29.3,87.375" data-size="360x781">
+                  <div class="ps-notch"></div>
+                  <div class="ps-status"><span>9:41</span><span><i class="ph-fill ph-cell-signal-full"></i> <i class="ph-fill ph-battery-full"></i></span></div>
+                  <div class="ps-head">
+                    <small>Portal de atendimento</small>
+                    <b>Acompanhe sua solicitação</b>
+                  </div>
+                  <div class="ps-card">
+                    <div class="ps-proto"><span>Protocolo</span><b>2026/00418</b></div>
+                    <p>Solicitação de alvará de funcionamento</p>
+                    <i class="tag tag-blue">Em análise</i>
+                  </div>
+                  <ol class="ps-timeline">
+                    <li class="done"><b>Solicitação recebida</b><small>12/11 · 09:14</small></li>
+                    <li class="done"><b>Encaminhada à Secretaria de Obras</b><small>12/11 · 10:02</small></li>
+                    <li class="now"><b>Análise técnica</b><small>Em andamento</small></li>
+                    <li><b>Resposta ao solicitante</b><small>Pendente</small></li>
+                  </ol>
+                  <span class="ps-btn">Nova solicitação</span>
+                  <div class="ps-home"></div>
+                </div>
+              </div>
+              <p class="mock-note">Tela ilustrativa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASSINATURA ============ -->
+    <section class="section section-dark" id="assinatura">
+      <div class="container sign-grid">
+        <div class="sign-copy reveal">
+          <span class="eyebrow eyebrow-light">Assinatura Nexus</span>
+          <h2>Assine pela conta e deixe qualquer pessoa conferir</h2>
+          <p>O titular confere o PDF, confirma seus dados e a senha atual e aceita a assinatura da versão apresentada. Vários usuários podem assinar a mesma versão, e o selo é anexado ao final do documento, sem cobrir o conteúdo.</p>
+
+          <ol class="sign-steps">
+            <li><i class="ph-light ph-file-pdf"></i><div><strong>Conferência do PDF</strong><span>Arquivo, versão e SHA-256 verificados antes de assinar.</span></div></li>
+            <li><i class="ph-light ph-identification-card"></i><div><strong>Confirmação do titular</strong><span>CPF, data de nascimento e senha da própria conta.</span></div></li>
+            <li><i class="ph-light ph-qr-code"></i><div><strong>Selo com QR Code</strong><span>Uma linha por assinante, com CPF mascarado e horário.</span></div></li>
+            <li><i class="ph-light ph-magnifying-glass"></i><div><strong>Consulta pública</strong><span>Qualquer pessoa confere as assinaturas sem precisar de login.</span></div></li>
+          </ol>
+          <p class="fine-print">Documentos que exigem assinatura qualificada seguem o fluxo ICP-Brasil, separado da assinatura pela conta.</p>
+        </div>
+
+        <!-- Prévia do selo anexado ao PDF assinado -->
+        <figure class="seal-preview reveal">
+          <div class="pdf-stack" aria-hidden="true">
+            <div class="pdf-page pdf-back">
+              <div class="pdf-lines">
+                <span class="w70"></span><span></span><span></span><span class="w85"></span><span></span><span class="w60"></span>
+                <span></span><span class="w90"></span><span></span><span class="w40"></span>
+              </div>
+              <span class="pdf-num">Página 2 de 3</span>
+            </div>
+
+            <div class="pdf-page pdf-seal">
+              <div class="seal-head">
+                <img src="assets/img/nexus-mark.svg" alt="">
+                <div>
+                  <b>Assinaturas eletrônicas</b>
+                  <small>Parecer técnico 87/2026 · Versão 3</small>
+                </div>
+                <span class="seal-badge"><i class="ph-fill ph-seal-check"></i> 2 assinaturas</span>
+              </div>
+
+              <ol class="seal-signers">
+                <li>
+                  <span class="seal-avatar">MA</span>
+                  <div><b>Marina Alves</b><small>CPF ***.482.917-**</small></div>
+                  <time>12/11/2026 · 14:32</time>
+                </li>
+                <li>
+                  <span class="seal-avatar">CP</span>
+                  <div><b>Carlos Pereira</b><small>CPF ***.106.335-**</small></div>
+                  <time>12/11/2026 · 16:05</time>
+                </li>
+              </ol>
+
+              <dl class="seal-meta">
+                <div><dt>Documento conferido</dt><dd>Versão 3 · 4 páginas</dd></div>
+                <div><dt>Impressão digital (SHA-256)</dt><dd><code>3f9a51c0 7be2…d41c8e2d</code></dd></div>
+                <div><dt>Horários</dt><dd>Fuso America/Bahia</dd></div>
+              </dl>
+
+              <div class="seal-foot">
+                <svg class="seal-qr" id="seal-qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+                <div>
+                  <b>Confira as assinaturas</b>
+                  <p>Aponte a câmera para o QR Code ou acesse a consulta pública. Selecione o PDF recebido para comparar com os registros.</p>
+                  <code>ged.instituicao.br/verificar</code>
+                </div>
+              </div>
+              <span class="pdf-num">Página 3 de 3 · Anexo de assinaturas</span>
+            </div>
+          </div>
+          <figcaption>Ilustração do anexo de assinaturas incluído ao final do PDF. Nomes e dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ GOVERNANÇA ============ -->
+    <section class="section" id="governanca">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Governança e segurança</span>
+          <h2>Cada instituição no seu espaço, cada ação registrada</h2>
+          <p>Papéis de acesso claros e registros preservados. Ao reduzir um plano ou atingir um limite, nada do que já existe é apagado.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon blue"><i class="ph-light ph-buildings"></i></div>
+            <h3>Isolamento institucional</h3>
+            <p>Os dados de cada instituição ficam separados, com suas próprias unidades, equipes e usuários.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon green"><i class="ph-light ph-user-gear"></i></div>
+            <h3>Papéis e permissões</h3>
+            <p>Gestores, administradores e observadores veem e alteram apenas o que lhes cabe.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon yellow"><i class="ph-light ph-clock-counter-clockwise"></i></div>
+            <h3>Auditoria e histórico</h3>
+            <p>Movimentações, versões e alterações de configuração ficam registradas para consulta.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon coral"><i class="ph-light ph-lock-key"></i></div>
+            <h3>Privacidade e LGPD</h3>
+            <p>Dados sensíveis mascarados nos selos e fora de exportações e registros de auditoria.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon blue"><i class="ph-light ph-tree-structure"></i></div>
+            <h3>Estrutura organizacional</h3>
+            <p>Monte a árvore de unidades e secretarias para encaminhar demandas ao lugar certo.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon green"><i class="ph-light ph-export"></i></div>
+            <h3>Consulta e exportação</h3>
+            <p>Seus registros continuam disponíveis para consulta, download e exportação em qualquer plano.</p>
+          </article>
+        </div>
+
+        <div class="ai-banner reveal">
+          <div class="ai-icon"><i class="ph-light ph-sparkle"></i></div>
+          <div class="ai-copy">
+            <h3>Assistente de IA no editor</h3>
+            <p>Apoio na redação e revisão de documentos, com uma franquia mensal compartilhada pela equipe. Solicitações que falham não são descontadas.</p>
+          </div>
+          <a href="#planos" class="btn btn-light">Ver franquias <i class="ph-light ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANOS ============ -->
+    <section class="section section-soft" id="planos">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Planos</span>
+          <h2>Escolha o tamanho certo para a sua instituição</h2>
+          <p>Todos os planos incluem documentos, editor, PDF e Word, protocolos, tramitação de processos, permissões, auditoria, versões e exportação.</p>
+        </header>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Essencial</h3>
+            <p class="plan-desc">Para equipes que estão começando a digitalizar o trabalho.</p>
+            <ul class="plan-list">
+              <li><i class="ph-light ph-users"></i> <span><b>10</b> usuários ativos</span></li>
+              <li><i class="ph-light ph-kanban"></i> <span><b>3</b> quadros de tarefas</span></li>
+              <li class="off"><i class="ph-light ph-flow-arrow"></i> <span>Fluxos de aprovação não incluídos</span></li>
+              <li><i class="ph-light ph-sparkle"></i> <span><b>100</b> ações de IA por mês</span></li>
+              <li class="off"><i class="ph-light ph-planet"></i> <span>OpenGalaxy One não incluído</span></li>
+            </ul>
+            <a href="#contato" class="btn btn-ghost btn-block" data-whatsapp="Olá! Tenho interesse no plano Essencial do Nexus GED." target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo"></i> Falar no WhatsApp</a>
+          </article>
+
+          <article class="plan plan-featured reveal">
+            <span class="plan-badge">Mais completo para gestão</span>
+            <h3>Gestão</h3>
+            <p class="plan-desc">Para instituições com vários setores e fluxos definidos.</p>
+            <ul class="plan-list">
+              <li><i class="ph-light ph-users"></i> <span><b>50</b> usuários ativos</span></li>
+              <li><i class="ph-light ph-kanban"></i> <span><b>20</b> quadros de tarefas</span></li>
+              <li><i class="ph-light ph-flow-arrow"></i> <span><b>15</b> fluxos de aprovação publicados</span></li>
+              <li><i class="ph-light ph-sparkle"></i> <span><b>1.000</b> ações de IA por mês</span></li>
+              <li><i class="ph-light ph-planet"></i> <span>OpenGalaxy One incluído</span></li>
+            </ul>
+            <a href="#contato" class="btn btn-primary btn-block" data-whatsapp="Olá! Tenho interesse no plano Gestão do Nexus GED." target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo"></i> Falar no WhatsApp</a>
+          </article>
+
+          <article class="plan reveal">
+            <h3>Corporativo</h3>
+            <p class="plan-desc">Para operações maiores, com limites definidos em contrato.</p>
+            <ul class="plan-list">
+              <li><i class="ph-light ph-users"></i> <span>Usuários <b>conforme contrato</b></span></li>
+              <li><i class="ph-light ph-kanban"></i> <span>Quadros <b>conforme contrato</b></span></li>
+              <li><i class="ph-light ph-flow-arrow"></i> <span>Fluxos <b>conforme contrato</b></span></li>
+              <li><i class="ph-light ph-sparkle"></i> <span>IA com <b>franquia contratada</b></span></li>
+              <li><i class="ph-light ph-planet"></i> <span>OpenGalaxy One incluído</span></li>
+            </ul>
+            <a href="#contato" class="btn btn-ghost btn-block" data-whatsapp="Olá! Tenho interesse no plano Corporativo do Nexus GED." target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo"></i> Falar no WhatsApp</a>
+          </article>
+        </div>
+        <p class="plans-note reveal"><i class="ph-light ph-info"></i> Chat em tempo real está planejado para todos os planos.</p>
+      </div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="section" id="duvidas">
+      <div class="container faq-grid">
+        <header class="section-head left reveal">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2>Perguntas que costumamos ouvir</h2>
+          <p>Não encontrou sua resposta? <a href="#contato">Fale com a nossa equipe</a>.</p>
+        </header>
+
+        <div class="faq reveal">
+          <details>
+            <summary>O que acontece se a instituição atingir o limite do plano?</summary>
+            <p>Os registros existentes são preservados, assim como a consulta, o download e a exportação. Apenas novas inclusões daquele recurso passam a seguir a capacidade disponível.</p>
+          </details>
+          <details>
+            <summary>A assinatura pela conta substitui o certificado ICP-Brasil?</summary>
+            <p>Não. A assinatura Nexus pela conta confirma o titular por CPF, data de nascimento e senha, com comprovante do servidor. Documentos que exigem assinatura qualificada usam o fluxo ICP-Brasil, que é separado.</p>
+          </details>
+          <details>
+            <summary>Como alguém de fora confere um documento assinado?</summary>
+            <p>Pelo QR Code do selo. A consulta pública mostra nomes, datas e versão, sem exigir login. Para conferir o arquivo, a pessoa seleciona o PDF e o navegador compara a impressão digital com os registros, sem enviar o arquivo ao servidor.</p>
+          </details>
+          <details>
+            <summary>Quem conta como usuário ativo?</summary>
+            <p>Os usuários ativos vinculados à instituição. Superadministradores não entram na contagem. Quadros arquivados também não contam no limite de quadros.</p>
+          </details>
+          <details>
+            <summary>O cidadão precisa criar conta para abrir uma solicitação?</summary>
+            <p>O portal do cidadão recebe solicitações com anexos e permite acompanhar o andamento pelo protocolo, no endereço de atendimento da própria instituição.</p>
+          </details>
+          <details>
+            <summary>Posso exportar meus documentos?</summary>
+            <p>Sim. Todos os planos mantêm o download e a exportação de documentos, inclusive em PDF e Word.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section cta-section" id="contato">
+      <div class="container cta-grid">
+        <div class="cta-copy reveal">
+          <span class="eyebrow eyebrow-light">Vamos conversar</span>
+          <h2>Leve a gestão de documentos da sua instituição para um só lugar</h2>
+          <p>Chame a nossa equipe no WhatsApp e mostramos o Nexus GED funcionando com o seu tipo de demanda.</p>
+          <ul class="cta-points">
+            <li><i class="ph-light ph-presentation-chart"></i> Demonstração guiada</li>
+            <li><i class="ph-light ph-path"></i> Apoio na implantação</li>
+            <li><i class="ph-light ph-chats-circle"></i> Atendimento em português</li>
+          </ul>
+        </div>
+
+        <div class="wa-card reveal">
+          <div class="wa-head">
+            <span class="wa-icon"><i class="ph-fill ph-whatsapp-logo"></i></span>
+            <div>
+              <h3>Fale com a equipe pelo WhatsApp</h3>
+              <p>Atendimento em dias úteis. Escolha um assunto e a conversa já abre com a mensagem pronta.</p>
+            </div>
+          </div>
+          <ul class="wa-topics">
+            <li><a href="#contato" data-whatsapp="Olá! Gostaria de agendar uma demonstração do Nexus GED." target="_blank" rel="noopener"><i class="ph-light ph-presentation-chart"></i><span>Agendar uma demonstração</span><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li><a href="#contato" data-whatsapp="Olá! Quero entender qual plano do Nexus GED atende a minha instituição." target="_blank" rel="noopener"><i class="ph-light ph-stack"></i><span>Escolher o plano ideal</span><i class="ph-light ph-arrow-up-right"></i></a></li>
+            <li><a href="#contato" data-whatsapp="Olá! Tenho dúvidas sobre a implantação do Nexus GED." target="_blank" rel="noopener"><i class="ph-light ph-path"></i><span>Tirar dúvidas sobre a implantação</span><i class="ph-light ph-arrow-up-right"></i></a></li>
+          </ul>
+          <a href="#contato" class="btn btn-whatsapp btn-lg btn-block" data-whatsapp="Olá! Gostaria de saber mais sobre o Nexus GED." target="_blank" rel="noopener">
+            <i class="ph-fill ph-whatsapp-logo"></i> Conversar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#topo" class="brand brand-light">
+          <img src="assets/img/nexus-mark.svg" alt="" width="36" height="36">
+          <span>Nexus <strong>GED</strong></span>
+        </a>
+        <p>Plataforma de gestão de processos, documentos e atendimento.</p>
+      </div>
+      <nav aria-label="Produto">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#assinatura">Assinatura</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ajuda">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#duvidas">Dúvidas frequentes</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#governanca">Segurança</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="ano"></span> Nexus GED. Todos os direitos reservados.</span>
+      <a href="#topo" class="to-top">Voltar ao topo <i class="ph-light ph-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

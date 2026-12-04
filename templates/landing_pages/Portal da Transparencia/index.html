@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal da Transparência | Cada informação pública da sua Câmara, à vista do cidadão</title>
+  <meta name="description" content="Portal da Transparência para Câmaras Municipais: receitas, despesas, empenhos, pessoal, diárias, licitações, contratos, obras, prestação de contas, e-SIC, Ouvidoria e LGPD organizados em 14 eixos, integrados ao site oficial.">
+  <meta name="theme-color" content="#071a3d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+  <link rel="preload" as="image" href="assets/img/portal-mundonovo-topo.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Portal da Transparência, voltar ao início">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="38" height="38">
+        <span>Portal da Transparência<small>Para Câmaras Municipais</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#por-dentro">Por dentro</a></li>
+          <li><a href="#consultas">Consultas</a></li>
+          <li><a href="#legislacao">Legislação</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/557196674143?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Portal%20da%20Transpar%C3%AAncia%20para%20a%20minha%20C%C3%A2mara." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm header-cta"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Falar no WhatsApp</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-hero>
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g-1"></span>
+        <span class="glow g-2"></span>
+        <span class="hero-grid"></span>
+        <span class="hero-lens" data-parallax="-0.12"></span>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light intro" style="--i:0"><span class="dot"></span> Portal da Transparência para Câmaras</p>
+          <h1 class="hero-title">
+            <span class="line intro" style="--i:1">Cada informação</span>
+            <span class="line intro" style="--i:2">pública da Câmara,</span>
+            <span class="line intro" style="--i:3"><mark>à vista</mark> de todos.</span>
+          </h1>
+          <p class="hero-lead intro" style="--i:4">
+            Receitas, despesas, folha, diárias, licitações, contratos e prestação de contas organizados
+            em 14 eixos, no endereço oficial da Casa e no caminho que o cidadão e o Tribunal de Contas esperam encontrar.
+          </p>
+          <div class="hero-actions intro" style="--i:5">
+            <a href="https://wa.me/557196674143?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Portal%20da%20Transpar%C3%AAncia%20para%20a%20minha%20C%C3%A2mara." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg" data-cta-main>
+              <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Quero o portal da minha Câmara
+            </a>
+            <a href="#por-dentro" class="btn btn-outline btn-lg">Ver o portal por dentro <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <dl class="hero-stats intro" style="--i:6">
+            <div><dt>Eixos de informação</dt><dd data-count="14">14</dd></div>
+            <div><dt>Páginas de consulta</dt><dd data-count="56">56</dd></div>
+            <div><dt>Leis atendidas na estrutura</dt><dd data-count="4">4</dd></div>
+          </dl>
+        </div>
+
+        <!-- Demonstração: tela real -->
+        <div class="hero-stage" aria-label="Página inicial real do Portal da Transparência da Câmara Municipal de Mundo Novo">
+          <div class="stage-inner">
+            <figure class="browser hero-browser">
+              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><p><i class="ph ph-lock-simple"></i> camarademundonovo.ba.gov.br/portal-da-transparencia</p></div>
+              <img src="assets/img/portal-mundonovo-topo.webp" width="1440" height="900"
+                   alt="Portal da Transparência da Câmara de Mundo Novo: cabeçalho com brasão e selo do Radar da Transparência Pública, seguido dos blocos Informações Institucionais, Receitas e Despesas">
+              <span class="scan" aria-hidden="true"></span>
+            </figure>
+
+            <div class="float-card fc-query" aria-hidden="true">
+              <p class="fc-label"><i class="ph ph-funnel-simple"></i> Consulta de Empenhos</p>
+              <div class="fc-fields"><span>Exercício <b>2026</b></span><span>Mês <b>Todos</b></span><span>Fase <b>Pago</b></span></div>
+              <span class="fc-btn"><i class="ph ph-file-csv"></i> Exportar CSV</span>
+            </div>
+            <span class="chip chip-1" aria-hidden="true"><i class="ph-fill ph-seal-check"></i> Radar da Transparência</span>
+            <span class="chip chip-2" aria-hidden="true"><i class="ph-fill ph-hand-waving"></i> VLibras</span>
+            <span class="chip chip-3" aria-hidden="true"><i class="ph-fill ph-shield-check"></i> LGPD</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#manifesto" class="scroll-hint" aria-label="Rolar para continuar"><span></span></a>
+    </section>
+
+    <!-- Faixa dos 14 eixos -->
+    <div class="marquee" aria-label="Os 14 eixos do portal">
+      <div class="marquee-track" data-marquee>
+        <span><i class="ph ph-buildings"></i> Informações Institucionais</span>
+        <span><i class="ph ph-trend-up"></i> Receitas</span>
+        <span><i class="ph ph-receipt"></i> Despesas</span>
+        <span><i class="ph ph-arrows-left-right"></i> Convênios e Transferências</span>
+        <span><i class="ph ph-users-three"></i> Recursos Humanos</span>
+        <span><i class="ph ph-airplane-tilt"></i> Diárias</span>
+        <span><i class="ph ph-gavel"></i> Licitações</span>
+        <span><i class="ph ph-signature"></i> Contratos</span>
+        <span><i class="ph ph-hard-hat"></i> Obras</span>
+        <span><i class="ph ph-chart-pie-slice"></i> Planejamento e Prestação de Contas</span>
+        <span><i class="ph ph-question"></i> e-SIC</span>
+        <span><i class="ph ph-megaphone"></i> Ouvidoria</span>
+        <span><i class="ph ph-shield-check"></i> LGPD</span>
+        <span><i class="ph ph-bank"></i> Atividades Finalísticas</span>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto" id="manifesto">
+      <div class="manifesto-layers" aria-hidden="true">
+        <span class="ml ml-1" data-parallax="0.14">R$</span>
+        <i class="ph ph-magnifying-glass ml ml-2" data-parallax="-0.1"></i>
+        <span class="ml ml-3" data-parallax="0.08">§</span>
+      </div>
+      <div class="container">
+        <p class="manifesto-kicker reveal">Quanto a Câmara gastou? Com quem contratou? Quem trabalha lá?</p>
+        <p class="manifesto-text" data-words>
+          Todo cidadão tem o direito de saber. O portal reúne as informações da Câmara em um só endereço.
+        </p>
+        <p class="manifesto-kicker accent reveal">Transparência que se encontra em dois cliques.</p>
+      </div>
+    </section>
+
+    <!-- ============ POR DENTRO (SCROLLYTELLING) ============ -->
+    <section class="story" id="por-dentro">
+      <div class="container story-head">
+        <p class="eyebrow reveal"><span class="dot"></span> Por dentro de um portal no ar</p>
+        <h2 class="section-title reveal">Percorra o portal da <em>Câmara de Mundo Novo</em>.</h2>
+        <p class="section-lead reveal">Uma tela real, publicada hoje. Role e veja o que cada bloco entrega ao cidadão.</p>
+      </div>
+
+      <div class="container story-grid">
+        <!-- Tela fixa (desktop) -->
+        <div class="story-sticky" aria-hidden="true">
+          <div class="story-frame" data-frame>
+            <div class="browser story-browser">
+              <div class="browser-bar">
+                <span></span><span></span><span></span>
+                <p><i class="ph ph-lock-simple"></i> <span data-frame-url>camarademundonovo.ba.gov.br/portal-da-transparencia</span></p>
+              </div>
+              <div class="viewport" data-viewport>
+                <img src="assets/img/portal-mundonovo.webp" alt="" width="1440" height="2912" loading="lazy">
+                <span class="focus-tag" data-focus-tag>Entrada do portal</span>
+              </div>
+            </div>
+            <div class="story-meter"><span data-meter></span></div>
+          </div>
+
+          <ol class="story-progress">
+            <li class="is-active"><span>01</span> Entrada</li>
+            <li><span>02</span> Dinheiro</li>
+            <li><span>03</span> Pessoal</li>
+            <li><span>04</span> Compras</li>
+            <li><span>05</span> Contas</li>
+            <li><span>06</span> Legislativo</li>
+          </ol>
+        </div>
+
+        <!-- Etapas -->
+        <div class="story-steps">
+          <article class="step is-active" data-step-index="0" data-x="0" data-y="0" data-z="1" data-r="-4" data-url="camarademundonovo.ba.gov.br/portal-da-transparencia" data-tag="Entrada do portal">
+            <span class="step-num">01</span>
+            <h3>Uma porta de entrada, dentro do site oficial</h3>
+            <p>O portal fica no domínio .gov.br da Câmara, com a mesma identidade do site e o selo do Radar da Transparência Pública logo no topo. Avisos importantes aparecem antes de tudo.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i> Mesmo endereço do site institucional</li>
+              <li><i class="ph ph-warning-circle" aria-hidden="true"></i> Faixa de avisos para o cidadão</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Topo do Portal da Transparência de Mundo Novo, com brasão, selo do Radar e faixa de aviso" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+
+          <article class="step" data-step-index="1" data-x="470" data-y="600" data-z="1.5" data-r="5" data-url="…/portal-da-transparencia/despesas" data-tag="Receitas e despesas">
+            <span class="step-num">02</span>
+            <h3>Para onde vai o dinheiro</h3>
+            <p>Receitas, despesas por classificação orçamentária e consulta de empenhos com filtros por número, exercício, mês, fase e valor. Cada tabela exporta em CSV.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-funnel-simple" aria-hidden="true"></i> Filtros por exercício, mês e fase</li>
+              <li><i class="ph ph-file-csv" aria-hidden="true"></i> Exportação em CSV e arquivos em PDF</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Blocos de Receitas e Despesas, com Consulta de Empenhos" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+
+          <article class="step" data-step-index="2" data-x="90" data-y="975" data-z="1.15" data-r="-3" data-url="…/portal-da-transparencia/remuneracao-nominal" data-tag="Pessoal e diárias">
+            <span class="step-num">03</span>
+            <h3>Quem trabalha e quanto recebe</h3>
+            <p>Relação e remuneração nominal, tabela de cargos, estagiários, terceirizados e concursos. Ao lado, convênios, repasses e as diárias com sua tabela de valores.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-identification-card" aria-hidden="true"></i> Relação e remuneração nominal</li>
+              <li><i class="ph ph-airplane-tilt" aria-hidden="true"></i> Diárias e tabela de valores</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Blocos de Convênios e Transferências, Recursos Humanos e Diárias" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+
+          <article class="step" data-step-index="3" data-x="90" data-y="1345" data-z="1.15" data-r="4" data-url="…/portal-da-transparencia/licitacoes" data-tag="Licitações, contratos e obras">
+            <span class="step-num">04</span>
+            <h3>Compras públicas do edital à obra</h3>
+            <p>Licitações, dispensas, atas de adesão, Plano de Contratações Anual e contratados sancionados. Contratos com fiscais e ordem cronológica de pagamentos, além das obras e das obras paralisadas.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-gavel" aria-hidden="true"></i> Estrutura alinhada à Lei 14.133/2021</li>
+              <li><i class="ph ph-list-numbers" aria-hidden="true"></i> Ordem cronológica de pagamentos</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Blocos de Licitações, Contratos e Obras" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+
+          <article class="step" data-step-index="4" data-x="90" data-y="1735" data-z="1.15" data-r="-4" data-url="…/portal-da-transparencia/e-sic" data-tag="Contas, e-SIC e Ouvidoria">
+            <span class="step-num">05</span>
+            <h3>Contas prestadas e canais abertos</h3>
+            <p>LDO, LOA, balanços, balancetes, Relatório de Gestão Fiscal e julgamento de contas. E o cidadão pergunta direto: e-SIC para pedidos de informação, Ouvidoria e Carta de Serviços.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-chart-pie-slice" aria-hidden="true"></i> Planejamento e prestação de contas</li>
+              <li><i class="ph ph-chats-circle" aria-hidden="true"></i> e-SIC e Ouvidoria a um clique</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Blocos de Planejamento e Prestação de Contas, e-SIC e Ouvidoria" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+
+          <article class="step" data-step-index="5" data-x="90" data-y="2125" data-z="1.15" data-r="3" data-url="…/portal-da-transparencia/votacoes-nominais" data-tag="LGPD e atividade legislativa">
+            <span class="step-num">06</span>
+            <h3>O trabalho legislativo também à vista</h3>
+            <p>Atas, pautas, votações nominais, listas de presença, projetos de lei, indicações, moções e cotas parlamentares. E uma página própria para a LGPD, com o tratamento dos dados pessoais.</p>
+            <ul class="step-points">
+              <li><i class="ph ph-check-square-offset" aria-hidden="true"></i> Votações nominais e presença</li>
+              <li><i class="ph ph-shield-check" aria-hidden="true"></i> Página da LGPD</li>
+            </ul>
+            <figure class="step-media"><div class="viewport"><img src="assets/img/portal-mundonovo.webp" alt="Blocos de LGPD e Atividades Finalísticas, seguidos do rodapé com contatos da Câmara" width="1440" height="2912" loading="lazy"></div></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONSULTAS ============ -->
+    <section class="features" id="consultas">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal"><span class="dot"></span> Consultas</p>
+          <h2 class="section-title reveal">Por trás de cada bloco, <em>dados que se consultam</em>.</h2>
+          <p class="section-lead reveal">As páginas internas trazem tabelas com filtros, exportação e arquivos para download, no formato que auditores e cidadãos usam.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card-table reveal">
+            <div class="card-top">
+              <i class="ph ph-receipt card-icon" aria-hidden="true"></i>
+              <div>
+                <h3>Consulta de Empenhos</h3>
+                <p>Filtre por número, exercício, mês, fase e valor. O resultado exporta em CSV.</p>
+              </div>
+            </div>
+            <div class="table-demo" data-table-demo aria-hidden="true">
+              <div class="td-filters">
+                <span class="td-chip">Exercício <b>2026</b></span>
+                <span class="td-chip" data-phase>Fase <b>Todas</b></span>
+                <span class="td-chip td-csv"><i class="ph ph-download-simple"></i> CSV</span>
+              </div>
+              <div class="td-head"><span>Nº</span><span>Credor</span><span>Fase</span><span>Valor</span></div>
+              <div class="td-row" data-f="pago"><span>0142</span><span>Fornecedor de material de expediente</span><span class="ph-tag pago">Pago</span><span>R$ 3.480,00</span></div>
+              <div class="td-row" data-f="liquidado"><span>0143</span><span>Serviço de manutenção predial</span><span class="ph-tag liq">Liquidado</span><span>R$ 7.950,00</span></div>
+              <div class="td-row" data-f="empenhado"><span>0144</span><span>Assinatura de sistema legislativo</span><span class="ph-tag emp">Empenhado</span><span>R$ 2.100,00</span></div>
+              <div class="td-row" data-f="pago"><span>0145</span><span>Diária para capacitação</span><span class="ph-tag pago">Pago</span><span>R$ 640,00</span></div>
+              <div class="td-row" data-f="liquidado"><span>0146</span><span>Combustível para veículo oficial</span><span class="ph-tag liq">Liquidado</span><span>R$ 1.215,40</span></div>
+            </div>
+            <p class="demo-note">Exemplo ilustrativo, com dados fictícios.</p>
+          </article>
+
+          <article class="card reveal">
+            <i class="ph ph-file-pdf card-icon" aria-hidden="true"></i>
+            <h3>Arquivos para baixar</h3>
+            <p>Editais, balancetes e relatórios publicados em PDF, com o nome do documento no próprio botão.</p>
+            <div class="file-demo" aria-hidden="true">
+              <span><i class="ph-fill ph-file-pdf"></i> Edital-Pregao-Eletronico.pdf</span>
+              <span><i class="ph-fill ph-file-pdf"></i> Relatorio-Gestao-Fiscal.pdf</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <i class="ph ph-clock-counter-clockwise card-icon" aria-hidden="true"></i>
+            <h3>Última atualização à vista</h3>
+            <p>Cada tabela informa quando foi atualizada, como pede a avaliação de transparência.</p>
+          </article>
+
+          <article class="card card-dark reveal">
+            <i class="ph ph-question card-icon" aria-hidden="true"></i>
+            <h3>e-SIC e Ouvidoria</h3>
+            <p>Pedidos de acesso à informação, manifestações e Carta de Serviços ao Usuário dentro do portal.</p>
+            <div class="sic-demo" aria-hidden="true">
+              <span class="sd-step is-on"><i class="ph-fill ph-paper-plane-tilt"></i> Pedido enviado</span>
+              <span class="sd-step"><i class="ph-fill ph-hourglass-medium"></i> Em análise</span>
+              <span class="sd-step"><i class="ph-fill ph-check-circle"></i> Respondido</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <i class="ph ph-hand-waving card-icon" aria-hidden="true"></i>
+            <h3>Acessível com VLibras</h3>
+            <p>Tradução para Libras disponível em todas as páginas do portal.</p>
+          </article>
+
+          <article class="card reveal">
+            <i class="ph ph-link-simple card-icon" aria-hidden="true"></i>
+            <h3>Ligado ao Diário Oficial</h3>
+            <p>Acesso ao Diário Oficial da Casa no rodapé e no menu, junto do mapa do site.</p>
+          </article>
+
+          <article class="card card-wide reveal">
+            <i class="ph ph-squares-four card-icon" aria-hidden="true"></i>
+            <h3>14 eixos, 56 páginas</h3>
+            <p>A mesma organização em todas as Casas, para o cidadão aprender uma vez e encontrar sempre.</p>
+            <div class="chip-row" aria-hidden="true">
+              <span>Estrutura Organizacional</span><span>Receitas</span><span>Consulta de Empenhos</span><span>Remuneração Nominal</span><span>Diárias</span><span>Dispensas e Inexigibilidades</span><span>Fiscais de Contratos</span><span>Obras Paralisadas</span><span>Balancetes</span><span>Relatório de Gestão Fiscal</span><span>Votações Nominais</span><span>Cotas Parlamentares</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGISLAÇÃO ============ -->
+    <section class="laws" id="legislacao">
+      <div class="laws-layers" aria-hidden="true">
+        <span class="ring r-1" data-parallax="0.12"></span>
+        <span class="ring r-2" data-parallax="-0.08"></span>
+      </div>
+      <div class="container laws-grid">
+        <div class="laws-copy">
+          <p class="eyebrow eyebrow-light reveal"><span class="dot"></span> Legislação</p>
+          <h2 class="section-title reveal">Organizado a partir do que <em>a lei exige</em>.</h2>
+          <p class="reveal">A estrutura do portal segue as obrigações de transparência das Casas Legislativas e os critérios do Radar da Transparência Pública, da Atricon, usado pelos Tribunais de Contas.</p>
+          <p class="laws-note reveal"><i class="ph ph-info"></i> A avaliação também depende de a Casa publicar e atualizar o conteúdo. O portal deixa cada item no lugar certo.</p>
+        </div>
+
+        <ol class="law-list">
+          <li class="law reveal" style="--d:0">
+            <span class="law-code">Lei 12.527/2011</span>
+            <strong>Lei de Acesso à Informação</strong>
+            <p>Informações institucionais, e-SIC e transparência ativa.</p>
+          </li>
+          <li class="law reveal" style="--d:1">
+            <span class="law-code">LC 101/2000</span>
+            <strong>Lei de Responsabilidade Fiscal</strong>
+            <p>Receitas, despesas, LDO, LOA e Relatório de Gestão Fiscal.</p>
+          </li>
+          <li class="law reveal" style="--d:2">
+            <span class="law-code">Lei 14.133/2021</span>
+            <strong>Licitações e Contratos</strong>
+            <p>PCA, dispensas, contratos, fiscais e ordem cronológica.</p>
+          </li>
+          <li class="law reveal" style="--d:3">
+            <span class="law-code">Lei 13.709/2018</span>
+            <strong>Lei Geral de Proteção de Dados</strong>
+            <p>Página própria sobre o tratamento de dados pessoais.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CLIENTES ============ -->
+    <section class="clients" id="clientes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal"><span class="dot"></span> Clientes</p>
+          <h2 class="section-title reveal">Portais <em>no ar</em> em Câmaras da Bahia.</h2>
+          <p class="section-lead reveal">Cada Casa com o seu brasão e as suas cores. Visite e veja funcionando.</p>
+        </div>
+
+        <div class="client-shots">
+          <a class="shot reveal" style="--d:0" href="https://camarademundonovo.ba.gov.br/portal-da-transparencia/" target="_blank" rel="noopener noreferrer">
+            <span class="browser"><span class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><p>camarademundonovo.ba.gov.br</p></span><img src="assets/img/portal-mundonovo-topo.webp" alt="" width="1440" height="900" loading="lazy"></span>
+            <span class="shot-cap">
+              <img src="assets/img/mundo-novo.webp" alt="" width="44" height="44" loading="lazy">
+              <span><small>Câmara Municipal de</small><strong>Mundo Novo</strong></span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </span>
+          </a>
+          <a class="shot reveal" style="--d:1" href="https://camaradepontonovo.ba.gov.br/portal-da-transparencia/" target="_blank" rel="noopener noreferrer">
+            <span class="browser"><span class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><p>camaradepontonovo.ba.gov.br</p></span><img src="assets/img/portal-pontonovo-topo.webp" alt="" width="1440" height="900" loading="lazy"></span>
+            <span class="shot-cap">
+              <img src="assets/img/ponto-novo.webp" alt="" width="44" height="44" loading="lazy">
+              <span><small>Câmara Municipal de</small><strong>Ponto Novo</strong></span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="process" id="como-funciona">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow reveal"><span class="dot"></span> Como funciona</p>
+          <h2 class="section-title reveal">Do primeiro contato ao <em>portal no ar</em>.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal" style="--d:0">
+            <span class="s-num">01</span>
+            <i class="ph ph-chats-circle" aria-hidden="true"></i>
+            <h3>Diagnóstico</h3>
+            <p>Levantamos o que a Casa já publica, os sistemas contábeis em uso e o que falta para cada eixo.</p>
+          </li>
+          <li class="reveal" style="--d:1">
+            <span class="s-num">02</span>
+            <i class="ph ph-tree-structure" aria-hidden="true"></i>
+            <h3>Estrutura</h3>
+            <p>Montamos os 14 eixos e as páginas internas com a identidade da Câmara, dentro do site oficial.</p>
+          </li>
+          <li class="reveal" style="--d:2">
+            <span class="s-num">03</span>
+            <i class="ph ph-upload-simple" aria-hidden="true"></i>
+            <h3>Publicação</h3>
+            <p>Carregamos os primeiros documentos e tabelas e ligamos o portal ao Diário Oficial e ao e-SIC.</p>
+          </li>
+          <li class="reveal" style="--d:3">
+            <span class="s-num">04</span>
+            <i class="ph ph-headset" aria-hidden="true"></i>
+            <h3>Acompanhamento</h3>
+            <p>A equipe da Casa aprende a manter tudo atualizado e conta com o nosso suporte no dia a dia.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="faq" id="duvidas">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow reveal"><span class="dot"></span> Dúvidas</p>
+          <h2 class="section-title reveal">Perguntas <em>frequentes</em>.</h2>
+          <p class="section-lead reveal">Não encontrou a sua? Chame a gente no WhatsApp.</p>
+        </div>
+        <div class="faq-list">
+          <details class="reveal" name="faq" open>
+            <summary>O portal fica no site oficial da Câmara?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>Sim. Ele é publicado no domínio .gov.br da Casa, com a mesma identidade visual e o mesmo menu do site institucional.</p>
+          </details>
+          <details class="reveal" name="faq">
+            <summary>O portal ajuda na nota do Radar da Transparência?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>A estrutura organiza cada item exigido em um local fácil de encontrar. A nota final também depende de a Casa manter o conteúdo publicado e atualizado.</p>
+          </details>
+          <details class="reveal" name="faq">
+            <summary>Quem atualiza as informações?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>A própria equipe da Câmara publica documentos e tabelas. Durante a implantação, mostramos o passo a passo de cada eixo.</p>
+          </details>
+          <details class="reveal" name="faq">
+            <summary>O cidadão consegue baixar os dados?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>Sim. As tabelas têm filtros e exportação em CSV, e os documentos ficam disponíveis em PDF.</p>
+          </details>
+          <details class="reveal" name="faq">
+            <summary>Tem e-SIC, Ouvidoria e página da LGPD?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>Sim. Os três fazem parte dos 14 eixos, junto da Carta de Serviços ao Usuário.</p>
+          </details>
+          <details class="reveal" name="faq">
+            <summary>Funciona no celular?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p>Sim. Os blocos se reorganizam para telas pequenas e a tradução para Libras pelo VLibras fica disponível em todas as páginas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contato">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-layers" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="cta-copy">
+            <p class="eyebrow eyebrow-light"><span class="dot"></span> Vamos conversar</p>
+            <h2>Deixe a sua Câmara <em>pronta para ser vista</em>.</h2>
+            <p>Fale com a nossa equipe e veja uma demonstração do portal com a estrutura da sua Casa.</p>
+            <ul class="cta-points">
+              <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Demonstração sem compromisso</li>
+              <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Implantação acompanhada</li>
+              <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Suporte em português</li>
+            </ul>
+          </div>
+
+          <div class="wa-card">
+            <div class="wa-head" aria-hidden="true">
+              <span class="wa-avatar"><i class="ph-fill ph-magnifying-glass"></i></span>
+              <div>
+                <strong>Portal da Transparência</strong>
+                <small><span class="online"></span> Equipe de atendimento</small>
+              </div>
+              <i class="ph-fill ph-whatsapp-logo wa-logo"></i>
+            </div>
+            <div class="wa-chat" aria-hidden="true">
+              <p class="bubble in">Olá! Quer ver como ficaria o Portal da Transparência da sua Câmara?</p>
+              <p class="bubble out">Olá! Quero conhecer o Portal da Transparência para a minha Câmara.</p>
+            </div>
+            <a href="https://wa.me/557196674143?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Portal%20da%20Transpar%C3%AAncia%20para%20a%20minha%20C%C3%A2mara." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg btn-block">
+              <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Conversar no WhatsApp <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="wa-note">A conversa abre no WhatsApp com a mensagem pronta. É só enviar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#topo" class="brand">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="38" height="38">
+        <span>Portal da Transparência<small>Para Câmaras Municipais</small></span>
+      </a>
+      <p>Um produto da <a href="https://redecaicara.com/" target="_blank" rel="noopener noreferrer">Rede Caiçara</a>.</p>
+      <nav aria-label="Rodapé">
+        <a href="#por-dentro">Por dentro</a>
+        <a href="#consultas">Consultas</a>
+        <a href="#legislacao">Legislação</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <small>Telas reais dos portais publicados; a tabela de empenhos usa dados fictícios. © <span data-year>2026</span> Rede Caiçara.</small>
+    </div>
+  </footer>
+
+  <!-- Botão fixo no celular -->
+  <div class="mobile-cta" data-mobile-cta>
+    <a href="https://wa.me/557196674143?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Portal%20da%20Transpar%C3%AAncia%20para%20a%20minha%20C%C3%A2mara." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block" tabindex="-1"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Quero o portal da minha Câmara</a>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
